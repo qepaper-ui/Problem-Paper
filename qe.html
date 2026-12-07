@@ -621,6 +621,20 @@ body[data-page="qe"] [data-tab="galeri"]{ display:none !important; }
 body[data-page="qe"] [data-tab="data"]{ display:none !important; }
 body[data-page="qe"] [data-tab="master"]{ display:none !important; }
 body[data-page="qe"] .week-nav{ display:none !important; }
+
+/* Sub-tab Problem Log */
+.subtabs{ display:flex; gap:8px; margin:0 0 16px; flex-wrap:wrap; }
+.subtab-btn{
+  border:none; cursor:pointer; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px;
+  padding:10px 20px; border-radius:14px; background:#fff; color:var(--text-dim); box-shadow:var(--shadow);
+  transition:background .15s, color .15s, transform .15s;
+}
+.subtab-btn:hover{ color:var(--blue); transform:translateY(-1px); }
+.subtab-btn.active{ background:var(--blue); color:#fff; }
+@media(max-width:700px){
+  .subtab-btn{ flex:1 1 0; padding:10px 8px; font-size:13px; }
+  #plogKpi{ grid-template-columns:repeat(2,1fr); }
+}
 </style>
 </head>
 <body class="locked" data-page="qe" data-default-tab="pilot">
@@ -768,6 +782,11 @@ body[data-page="qe"] .week-nav{ display:none !important; }
   </section>
 
   <section id="tab-problemlog" class="hidden">
+    <div class="subtabs" id="plogSubtabs">
+      <button type="button" class="subtab-btn active" data-plogsub="ringkasan">📊 Ringkasan Problem</button>
+      <button type="button" class="subtab-btn" data-plogsub="input">➕ Input Problem</button>
+    </div>
+    <div id="plogSub-input" class="hidden">
     <div class="panel">
       <h2>Catat Temuan Problem (CAP Format) <span class="n" id="plogModeLabel"></span></h2>
       <form id="plogForm">
@@ -876,6 +895,12 @@ body[data-page="qe"] .week-nav{ display:none !important; }
         <span id="plogMsg" style="margin-left:10px;color:var(--green);font-size:12.5px;font-weight:700;"></span>
       </form>
     </div>
+    </div>
+    <div id="plogSub-ringkasan">
+    <div class="panel">
+      <h2>Ringkasan Problem <span class="n">sesuai filter di bawah</span></h2>
+      <div class="kpi-grid" id="plogKpi"></div>
+    </div>
     <div class="panel">
       <h2>Daftar Temuan <span class="n" id="plogCount"></span></h2>
       <div class="filters">
@@ -898,6 +923,7 @@ body[data-page="qe"] .week-nav{ display:none !important; }
         <button class="btn small" id="plogExportExcel" style="margin-left:auto;">📊 Ekspor Excel</button>
       </div>
       <div id="plogList"><div class="empty">Belum ada temuan.</div></div>
+    </div>
     </div>
   </section>
 
@@ -2072,6 +2098,10 @@ function renderProblemLogList(){
   if(fs) list = list.filter(l => l.status === fs);
 
   document.getElementById('plogCount').textContent = list.length ? '('+list.length+')' : '';
+  const cntStatus = st => list.filter(l=>l.status===st).length;
+  document.getElementById('plogKpi').innerHTML = [
+    ['blue','Total Temuan',list.length], ['red','Open',cntStatus('Open')], ['amber','In Progress',cntStatus('In Progress')], ['green','Closed',cntStatus('Closed')]
+  ].map(k=>`<div class="kpi ${k[0]}"><div class="kpi-label">${k[1]}</div><div class="kpi-value">${k[2]}</div></div>`).join('');
   const box = document.getElementById('plogList');
   if(list.length===0){ box.className=''; box.innerHTML = '<div class="empty">Belum ada temuan.</div>'; return; }
   box.className = 'plog-list';
@@ -2182,6 +2212,7 @@ function startEditProblemLog(l){
   document.getElementById('plogCancelBtn').style.display = 'inline-block';
   document.getElementById('plogModeLabel').textContent = '(mode edit)';
   document.querySelector('.tab-btn[data-tab="problemlog"]').click();
+  setPlogSub('input');
   document.getElementById('plogForm').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
@@ -2227,7 +2258,14 @@ document.getElementById('plog-photo-problem').addEventListener('change', (e)=>{ 
 document.getElementById('plog-photo-action').addEventListener('change', (e)=>{ plogFilesAction.push(...Array.from(e.target.files)); e.target.value = ''; renderPlogPreviews(); });
 document.getElementById('plog-attach-cm1').addEventListener('change', (e)=>{ plogFilesAction.push(...Array.from(e.target.files)); e.target.value = ''; renderPlogPreviews(); });
 document.getElementById('plog-attach-cm2').addEventListener('change', (e)=>{ plogFilesAction2.push(...Array.from(e.target.files)); e.target.value = ''; renderPlogPreviews(); });
-document.getElementById('plogCancelBtn').addEventListener('click', resetProblemLogForm);
+/* Sub-tab Problem Log: Ringkasan Problem / Input Problem */
+function setPlogSub(which){
+  document.querySelectorAll('#plogSubtabs .subtab-btn').forEach(b=>b.classList.toggle('active', b.dataset.plogsub === which));
+  document.getElementById('plogSub-input').classList.toggle('hidden', which !== 'input');
+  document.getElementById('plogSub-ringkasan').classList.toggle('hidden', which !== 'ringkasan');
+}
+document.querySelectorAll('#plogSubtabs .subtab-btn').forEach(b=>b.addEventListener('click', ()=>setPlogSub(b.dataset.plogsub)));
+document.getElementById('plogCancelBtn').addEventListener('click', ()=>{ resetProblemLogForm(); setPlogSub('ringkasan'); });
 
 document.getElementById('plog-project').addEventListener('change', (e)=>{
   const proj = normStr(e.target.value);
@@ -2282,6 +2320,7 @@ document.getElementById('plogForm').addEventListener('submit', async (e)=>{
     if(isEdit){ const i = problemLogs.findIndex(x=>x.id===id); if(i>=0) problemLogs[i] = local; }
     else { problemLogs.unshift(local); }
     resetProblemLogForm();
+    if(isEdit){ setPlogSub('ringkasan'); showToast('Perubahan tersimpan ✓'); }   // selesai edit: kembali ke daftar
     msg.style.color='var(--green)'; msg.textContent='Tersimpan ✓';
     setTimeout(()=>msg.textContent='', 1500);
     renderProblemLogList(); renderMonitor(); refreshProjectOptions(); renderProblemLog();
