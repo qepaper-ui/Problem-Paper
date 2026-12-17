@@ -668,6 +668,13 @@ body[data-page="qe"] .week-nav{ display:none !important; }
 .ncs-group{ font-size:13px; font-weight:800; color:var(--blue); margin:14px 0 8px; padding-bottom:4px; border-bottom:2px solid var(--blue-soft); }
 .ncs-group:first-child{ margin-top:0; }
 .ncs-group .n{ color:var(--text-dim); font-weight:700; }
+
+.item-note{ font-size:11.5px; color:var(--text-dim); font-weight:600; margin-top:8px; }
+.item-table{ width:100%; border-collapse:collapse; font-size:13px; }
+.item-table th{ text-align:left; font-size:11.5px; color:var(--text-dim); font-weight:800; padding:6px 8px; border-bottom:2px solid var(--blue-soft); }
+.item-table td{ padding:9px 8px; border-bottom:1px solid var(--line-2); vertical-align:top; }
+.item-table .dim{ color:var(--text-dim); font-weight:600; font-size:12px; }
+@media(max-width:700px){ .item-table{ display:block; overflow-x:auto; white-space:nowrap; } }
 </style>
 </head>
 <body class="locked" data-page="qe" data-default-tab="pilot">
@@ -788,6 +795,17 @@ body[data-page="qe"] .week-nav{ display:none !important; }
     <div class="dash-grid">
       <div class="panel g-6"><h2>Jenis Problem Paling Sering</h2><div class="barlist" id="barProblem"></div></div>
       <div class="panel g-6"><h2>Problem per Nomor Project</h2><div class="barlist" id="barProject"></div></div>
+    </div>
+    <div class="dash-grid">
+      <div class="panel g-6">
+        <h2>Item dengan NC Terbanyak <span class="n" id="itemScope"></span></h2>
+        <div class="barlist" id="barItem"></div>
+        <div class="item-note" id="itemNote"></div>
+      </div>
+      <div class="panel g-6">
+        <h2>Item Paling Sering NC per Program</h2>
+        <div id="itemPerProgram"></div>
+      </div>
     </div>
     <div class="panel"><h2>Problem Terbaru Dengan Foto</h2><div class="gallery-grid" id="recentPhotos"></div></div>
   </section>
@@ -996,6 +1014,7 @@ body[data-page="qe"] .week-nav{ display:none !important; }
           <div class="field"><label>Proses</label><select id="f-process"></select></div>
           <div class="field"><label>Jenis Problem</label><input type="text" id="f-problemtype" list="problemTypeList" placeholder="Ketik jenis problem" autocomplete="off" required><datalist id="problemTypeList"></datalist></div>
           <div class="field"><label>Lokasi Sortir</label><select id="f-sort-location"></select></div>
+          <div class="field"><label>Item / Part</label><input type="text" id="f-item" list="itemList" placeholder="Ketik / pilih item" autocomplete="off"><datalist id="itemList"></datalist></div>
           <div class="field"><label>Jumlah NC</label><input type="number" id="f-nc-count" min="0" placeholder="0"></div>
           <div class="field"><label>Downtime (menit)</label><input type="number" id="f-downtime" min="0" placeholder="0"></div>
         </div>
@@ -1046,7 +1065,7 @@ body[data-page="qe"] .week-nav{ display:none !important; }
         <table id="dataTable">
           <thead><tr>
             <th>Tanggal</th><th>No. Project</th><th>Shift</th><th>Mesin</th><th>No. Palet</th><th>Operator</th><th>QC</th>
-            <th>Jenis Problem</th><th>Lokasi Sortir</th><th>Deskripsi</th><th>Qty Production</th><th>Total Reject</th>
+            <th>Jenis Problem</th><th>Lokasi Sortir</th><th>Item</th><th>Deskripsi</th><th>Qty Production</th><th>Total Reject</th>
             <th>Qty Total</th><th class="sortable" id="th-pct">% Reject</th><th>Downtime</th><th>Foto</th><th></th>
           </tr></thead>
           <tbody id="dataTableBody"></tbody>
@@ -1153,7 +1172,7 @@ function showToast(msg){ const t = document.getElementById('toast'); t.textConte
 function rowToEntry(r){
   let pallets = Array.isArray(r.pallets) ? r.pallets : [];
   if(pallets.length===0 && (r.pallet_number || r.photo_label_palet_url)){ pallets = [{ number: r.pallet_number||'', photo: r.photo_label_palet_url||'' }]; }
-  return { id: r.id, date: r.date, shift: r.shift||'', machine: r.machine||'', operator: r.operator||'', qc: r.qc||'', problemType: r.problem_type||'', sortLocation: r.sort_location||'', downtime: r.downtime||'', desc: r.description||'', photoProblem: r.photo_problem_url||'', photoNc: r.photo_nc_url||'', pallets: pallets, projectNumber: normStr(r.project_number), process: r.process||'', ncCount: r.nc_count!=null ? Number(r.nc_count) : null, qtyProduction: r.qty_production!=null ? Number(r.qty_production) : null, totalReject: r.total_reject!=null ? Number(r.total_reject) : null, qtyTotal: r.qty_total!=null ? Number(r.qty_total) : null, rejectPercentage: r.reject_percentage!=null ? Number(r.reject_percentage) : null };
+  return { id: r.id, date: r.date, shift: r.shift||'', machine: r.machine||'', operator: r.operator||'', qc: r.qc||'', problemType: r.problem_type||'', sortLocation: r.sort_location||'', item: r.item||'', downtime: r.downtime||'', desc: r.description||'', photoProblem: r.photo_problem_url||'', photoNc: r.photo_nc_url||'', pallets: pallets, projectNumber: normStr(r.project_number), process: r.process||'', ncCount: r.nc_count!=null ? Number(r.nc_count) : null, qtyProduction: r.qty_production!=null ? Number(r.qty_production) : null, totalReject: r.total_reject!=null ? Number(r.total_reject) : null, qtyTotal: r.qty_total!=null ? Number(r.qty_total) : null, rejectPercentage: r.reject_percentage!=null ? Number(r.reject_percentage) : null };
 }
 
 async function seedMasterData(m){
@@ -1297,6 +1316,7 @@ function populateSelect(sel, list, placeholder){
 
 /* Operator diketik manual; daftar saran = master + nama yang pernah diinput */
 function refreshOperatorOptions(){
+  refreshItemOptions();
   const names = uniqSort(entries.map(e=>e.operator));
   const dlp = document.getElementById('problemTypeList');
   if(dlp) dlp.innerHTML = uniqSort(entries.map(e=>e.problemType)).map(n=>`<option value="${esc(n)}">`).join('');
@@ -1305,6 +1325,15 @@ function refreshOperatorOptions(){
   const fo = document.getElementById('filt-operator');
   if(fo) populateSelect(fo, names, 'Semua Operator');
 }
+
+function refreshItemOptions(){
+  const dl = document.getElementById('itemList'); if(!dl) return;
+  const k = projectKey(document.getElementById('f-project').value), parts = [];
+  if(k) pilotDocs.forEach(d => { if((d.programs||[]).some(p => projectKey(p) === k)) (d.parts||[]).forEach(x => parts.push(x)); });
+  const first = uniqSort(parts), rest = uniqSort(entries.map(e => e.item)).filter(n => !first.includes(n));
+  dl.innerHTML = [...first, ...rest].map(n => `<option value="${esc(n)}">`).join('');
+}
+document.getElementById('f-project').addEventListener('input', refreshItemOptions);
 
 function refreshFormSelects(){
   populateSelect(document.getElementById('f-machine'), master.mesin, '- Pilih mesin -');
@@ -1338,7 +1367,7 @@ document.getElementById('entryForm').addEventListener('submit', async (ev)=>{
   const submitBtn = document.getElementById('submitBtnMain'); const msg = document.getElementById('saveMsg');
   const isEdit = !!editingId; const entryId = isEdit ? editingId : uid();
   const fileProblem = document.getElementById('f-photo-problem').files[0]; const fileNc = document.getElementById('f-photo-nc').files[0];
-  const base = { date: document.getElementById('f-date').value, projectNumber: normStr(document.getElementById('f-project').value), shift: document.getElementById('f-shift').value, machine: document.getElementById('f-machine').value, operator: normStr(document.getElementById('f-operator').value), qc: document.getElementById('f-qc').value, problemType: normStr(document.getElementById('f-problemtype').value), sortLocation: document.getElementById('f-sort-location').value, process: processOfMachine(document.getElementById('f-machine').value) || document.getElementById('f-process').value, ncCount: document.getElementById('f-nc-count').value===''? null : Number(document.getElementById('f-nc-count').value), downtime: document.getElementById('f-downtime').value || '', desc: document.getElementById('f-desc').value.trim(), qtyProduction: document.getElementById('f-qty-production').value===''? null : Number(document.getElementById('f-qty-production').value), totalReject: document.getElementById('f-total-reject').value===''? null : Number(document.getElementById('f-total-reject').value) };
+  const base = { date: document.getElementById('f-date').value, projectNumber: normStr(document.getElementById('f-project').value), shift: document.getElementById('f-shift').value, machine: document.getElementById('f-machine').value, operator: normStr(document.getElementById('f-operator').value), qc: document.getElementById('f-qc').value, problemType: normStr(document.getElementById('f-problemtype').value), sortLocation: document.getElementById('f-sort-location').value, item: normStr(document.getElementById('f-item').value), process: processOfMachine(document.getElementById('f-machine').value) || document.getElementById('f-process').value, ncCount: document.getElementById('f-nc-count').value===''? null : Number(document.getElementById('f-nc-count').value), downtime: document.getElementById('f-downtime').value || '', desc: document.getElementById('f-desc').value.trim(), qtyProduction: document.getElementById('f-qty-production').value===''? null : Number(document.getElementById('f-qty-production').value), totalReject: document.getElementById('f-total-reject').value===''? null : Number(document.getElementById('f-total-reject').value) };
   if(!base.machine || !base.operator || !base.qc || !base.problemType || !base.desc){ showToast('Lengkapi semua field wajib'); return; }
   const { qtyTotal, rejectPct } = calcRejectStats(base.qtyProduction, base.totalReject);
   base.qtyTotal = (base.qtyProduction==null && base.totalReject==null) ? null : qtyTotal;
@@ -1359,19 +1388,25 @@ document.getElementById('entryForm').addEventListener('submit', async (ev)=>{
       if(number || photoUrl || note || status==='kelolosan') pallets.push({ number, photo: photoUrl, status, note });
     }
   }catch(err){ submitBtn.disabled = false; msg.textContent = ''; showToast('Gagal upload foto: '+err.message); return; }
-  const payload = { date: base.date, project_number: base.projectNumber, shift: base.shift, machine: base.machine, operator: base.operator, qc: base.qc, problem_type: base.problemType, sort_location: base.sortLocation || null, process: base.process, nc_count: base.ncCount, downtime: base.downtime, description: base.desc, photo_problem_url: photoProblemUrl, photo_nc_url: photoNcUrl, pallets: pallets, qty_production: base.qtyProduction, total_reject: base.totalReject, qty_total: base.qtyTotal, reject_percentage: base.rejectPercentage };
+  const payload = { date: base.date, project_number: base.projectNumber, shift: base.shift, machine: base.machine, operator: base.operator, qc: base.qc, problem_type: base.problemType, sort_location: base.sortLocation || null, item: base.item || null, process: base.process, nc_count: base.ncCount, downtime: base.downtime, description: base.desc, photo_problem_url: photoProblemUrl, photo_nc_url: photoNcUrl, pallets: pallets, qty_production: base.qtyProduction, total_reject: base.totalReject, qty_total: base.qtyTotal, reject_percentage: base.rejectPercentage };
   const saveRow = ()=> isEdit ? sb.from('problem_entries').update(payload).eq('id', entryId) : sb.from('problem_entries').insert({ id: entryId, ...payload });
   let { error } = await saveRow();
   let columnMissing = false;
-  if(error && /sort_location/i.test(error.message||'')){ columnMissing = true; delete payload.sort_location; ({ error } = await saveRow()); }   // kolom belum dibuat: simpan tanpa lokasi sortir
+  for(let tries = 0; error && tries < 2; tries++){      // kolom belum dibuat di Supabase: simpan tanpa kolom itu
+    const msg = error.message || ''; let cut = false;
+    if(/sort_location/i.test(msg) && 'sort_location' in payload){ delete payload.sort_location; cut = true; }
+    if(/\bitem\b/i.test(msg) && 'item' in payload){ delete payload.item; cut = true; }
+    if(!cut) break;
+    columnMissing = true; ({ error } = await saveRow());
+  }
   submitBtn.disabled = false;
   if(error){ msg.textContent=''; showToast('Gagal menyimpan: '+error.message); return; }
   if(filesToDeleteAfterSuccess.length){ const paths = filesToDeleteAfterSuccess.map(pathFromPublicUrl).filter(Boolean); if(paths.length) sb.storage.from('problem-photos').remove(paths).catch(()=>{}); }
-  const localEntry = { id: entryId, date: base.date, projectNumber: base.projectNumber, shift: base.shift, machine: base.machine, operator: base.operator, qc: base.qc, problemType: base.problemType, sortLocation: base.sortLocation, process: base.process, ncCount: base.ncCount, downtime: base.downtime, desc: base.desc, photoProblem: photoProblemUrl, photoNc: photoNcUrl, pallets: pallets, qtyProduction: base.qtyProduction, totalReject: base.totalReject, qtyTotal: base.qtyTotal, rejectPercentage: base.rejectPercentage };
+  const localEntry = { id: entryId, date: base.date, projectNumber: base.projectNumber, shift: base.shift, machine: base.machine, operator: base.operator, qc: base.qc, problemType: base.problemType, sortLocation: base.sortLocation, item: base.item, process: base.process, ncCount: base.ncCount, downtime: base.downtime, desc: base.desc, photoProblem: photoProblemUrl, photoNc: photoNcUrl, pallets: pallets, qtyProduction: base.qtyProduction, totalReject: base.totalReject, qtyTotal: base.qtyTotal, rejectPercentage: base.rejectPercentage };
   if(isEdit){ const idx = entries.findIndex(x=>x.id===entryId); if(idx!==-1) entries[idx] = localEntry; resetFormToBlank(); showToast('Perubahan tersimpan'); }
   else { entries.push(localEntry); resetFormToBlank(); msg.style.color = 'var(--green)'; msg.textContent = 'Tersimpan ✓'; setTimeout(()=>msg.textContent='', 1800); }
   renderTodayList(); renderAll(); renderGallery(); renderDataTable(); renderMonitor();
-  if(columnMissing) setTimeout(()=>showToast('⚠ Lokasi Sortir belum tersimpan: buat kolom sort_location di Supabase (lihat petunjuk SQL)'), 500);
+  if(columnMissing) setTimeout(()=>showToast('⚠ Lokasi Sortir / Item belum tersimpan: buat kolom sort_location dan item di Supabase (lihat petunjuk SQL)'), 500);
 });
 
 function renderTodayList(){
@@ -1459,6 +1494,7 @@ function startEdit(entry){
   document.getElementById('f-machine').value = entry.machine || '';
   document.getElementById('f-operator').value = entry.operator || '';
   document.getElementById('f-qc').value = entry.qc || '';
+  document.getElementById('f-item').value = entry.item || '';
   (function(){ const sel = document.getElementById('f-sort-location'), v = entry.sortLocation || '';
     if(v && ![...sel.options].some(o=>o.value===v)){ const o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); }
     sel.value = v; })();
@@ -1696,6 +1732,7 @@ function renderRingkasan(){
   renderBarList('barMachine', byMachine);
   renderBarList('barProblem', byProblem.slice(0,8));
   renderBarList('barProject', byProject.slice(0,8));
+  renderItemSummary(wk);
   renderRecentPhotos();
   const r2 = document.getElementById('rangeLabel2'); if(r2) r2.textContent = document.getElementById('weekRange').textContent;
   renderCharts(wk, byProblem);
@@ -1822,6 +1859,40 @@ document.querySelectorAll('.hot-sort-btn').forEach(b=>b.addEventListener('click'
   renderHotlistReject(lastHotWk);
 }));
 
+/* Item / part dengan NC terbanyak (ikut periode + filter Tahun/Program di Ringkasan) */
+function aggregateItems(list){
+  const m = new Map();
+  list.forEach(e => {
+    const name = normStr(e.item); if(!name) return;
+    const key = name.toLowerCase(), o = m.get(key) || { name, nc:0, n:0 };
+    o.nc += entryNc(e); o.n += 1; m.set(key, o);
+  });
+  return Array.from(m.values()).sort((a,b) => (b.nc - a.nc) || (b.n - a.n) || naturalCompare(a.name, b.name));
+}
+function renderItemSummary(wk){
+  const ranked = aggregateItems(wk);
+  const noItem = wk.filter(e => !normStr(e.item)).length;
+  const lb = ringkasanFilterLabel(); const sc = document.getElementById('itemScope'); if(sc) sc.textContent = lb ? '(' + lb + ')' : '';
+  const bar = document.getElementById('barItem');
+  if(!ranked.length){ if(bar) bar.innerHTML = '<div class="empty">Belum ada entri dengan Item pada periode ini. Isi kolom <b>Item / Part</b> di Input Harian.</div>'; }
+  else renderBarList('barItem', ranked.slice(0,10).map(o => [o.name + ' (' + o.n + '×)', o.nc]));
+  const note = document.getElementById('itemNote');
+  if(note) note.textContent = ranked.length ? 'Nilai = jumlah NC · (n×) = jumlah entri' + (noItem ? ' · ' + noItem + ' entri belum mengisi Item' : '') : '';
+
+  const box = document.getElementById('itemPerProgram'); if(!box) return;
+  let docs = ringkasanProgram === '__tanpa__' ? [] : pilotDocs.slice();
+  if(ringkasanYear) docs = docs.filter(d => pilotDocYear(d) === ringkasanYear);
+  if(ringkasanProgram && ringkasanProgram !== '__tanpa__') docs = docs.filter(d => d.id === ringkasanProgram);
+  const rows = docs.map(d => {
+    const keys = new Set((d.programs||[]).map(projectKey).filter(Boolean));
+    return { d, list: aggregateItems(wk.filter(e => keys.has(projectKey(e.projectNumber)))) };
+  }).filter(r => r.list.length);
+  if(!rows.length){ box.innerHTML = '<div class="empty">Belum ada data item per program pada periode ini.</div>'; return; }
+  box.innerHTML = '<table class="item-table"><thead><tr><th>Program</th><th>Item paling sering NC</th><th>NC</th><th>Item berikutnya</th></tr></thead><tbody>' +
+    rows.map(r => `<tr><td>${esc(r.d.title)}</td><td><b>${esc(r.list[0].name)}</b></td><td class="mono">${r.list[0].nc} <span class="dim">(${r.list[0].n}×)</span></td><td class="dim">${r.list.slice(1,3).map(o => esc(o.name) + ' ' + o.nc).join(' · ') || '–'}</td></tr>`).join('') +
+    '</tbody></table>';
+}
+
 function renderBarList(elId, pairs){
   const box = document.getElementById(elId); if(!box) return;
   if(pairs.length===0){ box.innerHTML = '<div class="empty">Tidak ada data untuk periode ini.</div>'; return; }
@@ -1849,12 +1920,12 @@ function getFilteredEntries(){
 function renderDataTable(){
   const list = getFilteredEntries();
   const tbody = document.getElementById('dataTableBody');
-  if(list.length===0){ tbody.innerHTML = '<tr><td colspan="17" class="empty">Tidak ada data yang cocok.</td></tr>'; return; }
+  if(list.length===0){ tbody.innerHTML = '<tr><td colspan="18" class="empty">Tidak ada data yang cocok.</td></tr>'; return; }
   tbody.innerHTML = list.map(e=>{
     const pct = entryRejectPct(e); const isHigh = pct!=null && pct>3.5;
     const palletPhotos = (e.pallets||[]).filter(p=>p.photo);
     const photoThumbs = [ e.photoProblem ? `<img class="table-thumb" src="${esc(e.photoProblem)}" data-lightbox="${esc(e.photoProblem)}" title="Foto Problem" alt="Foto Problem">` : '', e.photoNc ? `<img class="table-thumb" src="${esc(e.photoNc)}" data-lightbox="${esc(e.photoNc)}" title="Foto NC" alt="Foto NC">` : '', palletPhotos.length ? `<img class="table-thumb" src="${esc(palletPhotos[0].photo)}" data-lightbox="${esc(palletPhotos[0].photo)}" title="Foto Label Palet" alt="Foto Label Palet">` : '' ].filter(Boolean).join('');
-    return `<tr class="${isHigh?'high-reject':''}"><td class="mono">${esc(e.date)}</td><td class="mono">${esc(e.projectNumber||'-')}</td><td>${esc(e.shift||'-')}</td><td><span class="mtag" style="color:${colorForName(e.machine)};">${esc(e.machine)}</span></td><td class="mono">${(e.pallets&&e.pallets.length) ? esc(e.pallets.map(p=>p.number||'-').join(', ')) : '-'}${entryHasKelolosan(e)?' <span class="note-flag">⚠ Kelolosan QC</span>':''}</td><td>${esc(e.operator)}</td><td>${esc(e.qc)}</td><td>${esc(e.problemType)}</td><td>${esc(e.sortLocation||'-')}</td><td class="desc-cell">${esc(e.desc)}</td><td class="mono">${e.qtyProduction!=null?e.qtyProduction.toLocaleString('id-ID'):'-'}</td><td class="mono reject-cell">${e.totalReject!=null?e.totalReject.toLocaleString('id-ID'):'-'}</td><td class="mono">${e.qtyTotal!=null?e.qtyTotal.toLocaleString('id-ID'):'-'}</td><td class="mono pct-cell">${pct!=null?pct.toFixed(2)+'%':'-'}</td><td class="mono">${e.downtime?esc(e.downtime)+' mnt':'-'}</td><td><div class="table-photos">${photoThumbs || '<span class="table-thumb-empty">-</span>'}</div></td><td style="white-space:nowrap;"><button class="btn ghost small" data-edit2="${e.id}">Edit</button><button class="btn danger small" data-del2="${e.id}">Hapus</button></td></tr>`;
+    return `<tr class="${isHigh?'high-reject':''}"><td class="mono">${esc(e.date)}</td><td class="mono">${esc(e.projectNumber||'-')}</td><td>${esc(e.shift||'-')}</td><td><span class="mtag" style="color:${colorForName(e.machine)};">${esc(e.machine)}</span></td><td class="mono">${(e.pallets&&e.pallets.length) ? esc(e.pallets.map(p=>p.number||'-').join(', ')) : '-'}${entryHasKelolosan(e)?' <span class="note-flag">⚠ Kelolosan QC</span>':''}</td><td>${esc(e.operator)}</td><td>${esc(e.qc)}</td><td>${esc(e.problemType)}</td><td>${esc(e.sortLocation||'-')}</td><td>${esc(e.item||'-')}</td><td class="desc-cell">${esc(e.desc)}</td><td class="mono">${e.qtyProduction!=null?e.qtyProduction.toLocaleString('id-ID'):'-'}</td><td class="mono reject-cell">${e.totalReject!=null?e.totalReject.toLocaleString('id-ID'):'-'}</td><td class="mono">${e.qtyTotal!=null?e.qtyTotal.toLocaleString('id-ID'):'-'}</td><td class="mono pct-cell">${pct!=null?pct.toFixed(2)+'%':'-'}</td><td class="mono">${e.downtime?esc(e.downtime)+' mnt':'-'}</td><td><div class="table-photos">${photoThumbs || '<span class="table-thumb-empty">-</span>'}</div></td><td style="white-space:nowrap;"><button class="btn ghost small" data-edit2="${e.id}">Edit</button><button class="btn danger small" data-del2="${e.id}">Hapus</button></td></tr>`;
   }).join('');
   const th = document.getElementById('th-pct'); th.innerHTML = '% Reject' + (dataSort.key==='pct' ? `<span class="arrow">${dataSort.dir===1?'▲':'▼'}</span>` : '');
   bindLightboxTriggers(tbody);
@@ -1866,8 +1937,8 @@ document.getElementById('th-pct').addEventListener('click', ()=>{ if(dataSort.ke
 document.getElementById('clearFilters').addEventListener('click', ()=>{ ['filt-from','filt-to','filt-project','filt-machine','filt-operator','filt-qc'].forEach(id=>document.getElementById(id).value=''); document.getElementById('filt-highreject').checked = false; dataSort = { key:null, dir:-1 }; renderDataTable(); });
 document.getElementById('exportCsv').addEventListener('click', ()=>{
   const list = getFilteredEntries().slice().sort((a,b)=>a.date.localeCompare(b.date));
-  const rows = [['Tanggal','Nomor Project','Shift','Mesin','Nomor Palet','Operator','QC','Jenis Problem','Deskripsi','Qty Production','Total Reject','Qty Total','% Reject','Downtime (menit)','Foto Problem','Foto NC','Foto Label Palet (semua)','Status Deteksi QC','Catatan Palet','Lokasi Sortir']];
-  list.forEach(e=>{ const pallets = e.pallets||[]; const palletNumbers = pallets.map(p=>p.number).filter(Boolean).join(' | '); const palletPhotos = pallets.map(p=>p.photo).filter(Boolean).join(' | '); const palletStatus = pallets.map(p=> (p.number||'-') + ': ' + (p.status==='kelolosan'?'Kelolosan':'Ditemukan')).join(' | '); const palletNotes = pallets.map(p=>p.note).filter(Boolean).join(' | '); rows.push([e.date,e.projectNumber,e.shift,e.machine,palletNumbers,e.operator,e.qc,e.problemType,e.desc,e.qtyProduction,e.totalReject,e.qtyTotal,e.rejectPercentage!=null?e.rejectPercentage.toFixed(2)+'%':'',e.downtime,e.photoProblem,e.photoNc,palletPhotos,palletStatus,palletNotes,e.sortLocation||'']); });
+  const rows = [['Tanggal','Nomor Project','Shift','Mesin','Nomor Palet','Operator','QC','Jenis Problem','Deskripsi','Qty Production','Total Reject','Qty Total','% Reject','Downtime (menit)','Foto Problem','Foto NC','Foto Label Palet (semua)','Status Deteksi QC','Catatan Palet','Lokasi Sortir','Item']];
+  list.forEach(e=>{ const pallets = e.pallets||[]; const palletNumbers = pallets.map(p=>p.number).filter(Boolean).join(' | '); const palletPhotos = pallets.map(p=>p.photo).filter(Boolean).join(' | '); const palletStatus = pallets.map(p=> (p.number||'-') + ': ' + (p.status==='kelolosan'?'Kelolosan':'Ditemukan')).join(' | '); const palletNotes = pallets.map(p=>p.note).filter(Boolean).join(' | '); rows.push([e.date,e.projectNumber,e.shift,e.machine,palletNumbers,e.operator,e.qc,e.problemType,e.desc,e.qtyProduction,e.totalReject,e.qtyTotal,e.rejectPercentage!=null?e.rejectPercentage.toFixed(2)+'%':'',e.downtime,e.photoProblem,e.photoNc,palletPhotos,palletStatus,palletNotes,e.sortLocation||'',e.item||'']); });
   const csv = rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');
   const blob = new Blob([csv],{type:'text/csv'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'data-problem-produksi.csv'; a.click(); URL.revokeObjectURL(url);
 });
@@ -1892,9 +1963,9 @@ document.getElementById('exportExcel').addEventListener('click', async ()=>{
   try{
     const wb = new ExcelJS.Workbook(); wb.creator = 'Panel Problem Produksi'; wb.created = new Date();
     const ws = wb.addWorksheet('Data Problem', { views:[{ state:'frozen', ySplit:1 }] });
-    const columnDefs = [ { name:'Tanggal', width:13 },{ name:'Nomor Project', width:16 },{ name:'Shift', width:10 },{ name:'Mesin', width:14 },{ name:'Nomor Palet', width:14 },{ name:'Operator', width:18 },{ name:'QC', width:18 },{ name:'Jenis Problem', width:22 },{ name:'Deskripsi', width:45 },{ name:'Qty Production', width:14 },{ name:'Total Reject', width:13 },{ name:'Qty Total', width:12 },{ name:'% Reject', width:11 },{ name:'Downtime (menit)', width:16 },{ name:'Foto Problem', width:16 },{ name:'Foto NC', width:16 },{ name:'Foto Label Palet', width:16 },{ name:'Status Deteksi QC', width:30 },{ name:'Catatan Palet', width:28 },{ name:'Lokasi Sortir', width:20 } ];
+    const columnDefs = [ { name:'Tanggal', width:13 },{ name:'Nomor Project', width:16 },{ name:'Shift', width:10 },{ name:'Mesin', width:14 },{ name:'Nomor Palet', width:14 },{ name:'Operator', width:18 },{ name:'QC', width:18 },{ name:'Jenis Problem', width:22 },{ name:'Deskripsi', width:45 },{ name:'Qty Production', width:14 },{ name:'Total Reject', width:13 },{ name:'Qty Total', width:12 },{ name:'% Reject', width:11 },{ name:'Downtime (menit)', width:16 },{ name:'Foto Problem', width:16 },{ name:'Foto NC', width:16 },{ name:'Foto Label Palet', width:16 },{ name:'Status Deteksi QC', width:30 },{ name:'Catatan Palet', width:28 },{ name:'Lokasi Sortir', width:20 },{ name:'Item', width:22 } ];
     ws.columns = columnDefs.map(c=>({ width:c.width }));
-    const rows = list.map(e=>{ const pallets = e.pallets||[]; const palletNumbers = pallets.map(p=>p.number).filter(Boolean).join(', ') || '-'; const palletStatus = pallets.map(p=> (p.number||'-') + ': ' + (p.status==='kelolosan'?'Kelolosan':'Ditemukan')).join(' | ') || ''; const palletNotes = pallets.map(p=>p.note).filter(Boolean).join(' | ') || ''; return [ e.date, e.projectNumber||'-', e.shift||'-', e.machine, palletNumbers, e.operator, e.qc, e.problemType, e.desc, e.qtyProduction!=null ? e.qtyProduction : null, e.totalReject!=null ? e.totalReject : null, e.qtyTotal!=null ? e.qtyTotal : null, e.rejectPercentage!=null ? Number(e.rejectPercentage.toFixed(2)) : null, e.downtime ? Number(e.downtime) : null, '', '', '', palletStatus, palletNotes, e.sortLocation||'' ]; });
+    const rows = list.map(e=>{ const pallets = e.pallets||[]; const palletNumbers = pallets.map(p=>p.number).filter(Boolean).join(', ') || '-'; const palletStatus = pallets.map(p=> (p.number||'-') + ': ' + (p.status==='kelolosan'?'Kelolosan':'Ditemukan')).join(' | ') || ''; const palletNotes = pallets.map(p=>p.note).filter(Boolean).join(' | ') || ''; return [ e.date, e.projectNumber||'-', e.shift||'-', e.machine, palletNumbers, e.operator, e.qc, e.problemType, e.desc, e.qtyProduction!=null ? e.qtyProduction : null, e.totalReject!=null ? e.totalReject : null, e.qtyTotal!=null ? e.qtyTotal : null, e.rejectPercentage!=null ? Number(e.rejectPercentage.toFixed(2)) : null, e.downtime ? Number(e.downtime) : null, '', '', '', palletStatus, palletNotes, e.sortLocation||'', e.item||'' ]; });
     ws.addTable({ name: 'DataProblemProduksi', ref: 'A1', headerRow: true, totalsRow: false, style: { theme: 'TableStyleMedium9', showRowStripes: true }, columns: columnDefs.map(c=>({ name:c.name, filterButton:true })), rows: rows });
     ws.getRow(1).font = { bold:true, color:{ argb:'FFFFFFFF' } }; ws.getRow(1).alignment = { vertical:'middle' };
     ws.getColumn(9).alignment = { wrapText:true, vertical:'top' }; ws.getColumn(13).numFmt = '0.00"%"'; ws.getColumn(18).alignment = { wrapText:true, vertical:'top' }; ws.getColumn(19).alignment = { wrapText:true, vertical:'top' };
