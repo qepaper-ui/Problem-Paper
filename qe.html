@@ -664,6 +664,10 @@ body[data-page="qe"] .week-nav{ display:none !important; }
 .plog-nc-banner{ background:var(--blue-soft); color:var(--blue); border-radius:12px; padding:10px 14px; font-size:12.5px; font-weight:700; margin-bottom:12px; }
 @media(max-width:700px){ .ncs-row{ flex-wrap:wrap; } .ncs-row .btn{ width:100%; } #mp-year{ width:100%; } }
 #mp-year{ min-width:130px; }
+
+.ncs-group{ font-size:13px; font-weight:800; color:var(--blue); margin:14px 0 8px; padding-bottom:4px; border-bottom:2px solid var(--blue-soft); }
+.ncs-group:first-child{ margin-top:0; }
+.ncs-group .n{ color:var(--text-dim); font-weight:700; }
 </style>
 </head>
 <body class="locked" data-page="qe" data-default-tab="pilot">
@@ -878,7 +882,7 @@ body[data-page="qe"] .week-nav{ display:none !important; }
         <div class="field"><label>Root Cause (Penyebab Dasar)</label><textarea id="plog-rootcause" placeholder="Analisis akar masalah (5 Why, Fishbone, dsb)" style="min-height:100px;"></textarea></div>
         <div class="plog-cm-block">
           <div class="plog-cm-head">Counter Measure (1)</div>
-          <div class="field"><label>Tindakan Perbaikan 1</label><textarea id="plog-action" placeholder="Tindakan perbaikan langsung..." required style="min-height:90px;"></textarea></div>
+          <div class="field"><label>Tindakan Perbaikan 1</label><textarea id="plog-action" placeholder="Tindakan perbaikan langsung..." style="min-height:90px;"></textarea></div>
           <div class="form-grid" style="grid-template-columns:1fr 1fr 1fr;">
             <div class="field"><label>PIC CM1</label><input type="text" id="plog-pic" placeholder="cth. YOGA"></div>
             <div class="field"><label>Due Date CM1</label><input type="date" id="plog-impl-date"></div>
@@ -955,6 +959,7 @@ body[data-page="qe"] .week-nav{ display:none !important; }
       <h2>Daftar Temuan <span class="n" id="plogCount"></span></h2>
       <div class="filters">
         <select id="plog-filt-project"><option value="">Semua Nomor Project</option></select>
+        <select id="plog-filt-year"><option value="">Semua Tahun</option></select>
         <select id="plog-filt-program"><option value="">Semua Program</option></select>
         <select id="plog-filt-phase">
           <option value="">Semua Fase</option>
@@ -2104,6 +2109,21 @@ function sortByPilotOrder(list){
   const idx = pilotOrderIndex(), pos = x => idx.has(projectKey(x)) ? idx.get(projectKey(x)) : 1e9;
   return list.slice().sort((x,y) => (pos(x) - pos(y)) || naturalCompare(x,y));
 }
+function pilotLocateMap(){               // project -> { urutan dokumen, urutan program, judul dokumen }
+  const m = new Map();
+  pilotDocs.forEach((d,di) => (d.programs||[]).forEach((p,pi) => { const k = projectKey(p); if(k && !m.has(k)) m.set(k, { d:di, p:pi, title:d.title }); }));
+  return m;
+}
+function sortLogsByPilot(list, dir){      // urut: dokumen pilot -> urutan project di dokumen -> tanggal
+  const loc = pilotLocateMap(), at = l => loc.get(projectKey(l.projectNumber)) || { d:1e9, p:0 };
+  const sign = dir === 'asc' ? 1 : -1;
+  return list.slice().sort((a,b) => { const x = at(a), y = at(b); return (x.d - y.d) || (x.p - y.p) || sign * (a.date||'').localeCompare(b.date||''); });
+}
+function plogProgramFilter(list, year, prog){
+  if(prog === '__tanpa__'){ const pk = new Set(pilotOrderIndex().keys()); return list.filter(l => !pk.has(projectKey(l.projectNumber))); }
+  if(year || prog){ const keys = pilotProjectKeys(year, prog); return list.filter(l => keys.has(projectKey(l.projectNumber))); }
+  return list;
+}
 function monitorProgLabel(prog){
   const yr = (document.getElementById('mp-year')||{}).value || '';
   if(prog === '__tanpa__') return 'Tanpa Program';
@@ -2203,8 +2223,15 @@ function renderProblemLog(){
   const rawPrograms = problemLogs.map(l => l.program);
   const programs = uniqSort(rawPrograms);
 
-  populateSelect(document.getElementById('plog-filt-project'), projects, 'Semua Nomor Project');
-  populateSelect(document.getElementById('plog-filt-program'), programs, 'Semua Program');
+  populateSelect(document.getElementById('plog-filt-project'), sortByPilotOrder(projects), 'Semua Nomor Project');
+  const selYr = document.getElementById('plog-filt-year'), selPr = document.getElementById('plog-filt-program');
+  const curYr = selYr.value, curPr = selPr.value;
+  const yearsF = Array.from(new Set(pilotDocs.map(pilotDocYear).filter(Boolean))).sort().reverse();
+  selYr.innerHTML = '<option value="">Semua Tahun</option>' + yearsF.map(y => `<option value="${y}">${y}</option>`).join('');
+  if(yearsF.includes(curYr)) selYr.value = curYr;
+  const docsF = pilotDocs.filter(d => !selYr.value || pilotDocYear(d) === selYr.value).slice().sort((a,b) => naturalCompare(a.title||'', b.title||''));
+  selPr.innerHTML = '<option value="">Semua Program</option>' + docsF.map(d => `<option value="${esc(d.id)}">${esc(d.title)}</option>`).join('') + '<option value="__tanpa__">— Tanpa Program —</option>';
+  if(curPr === '__tanpa__' || docsF.some(d => d.id === curPr)) selPr.value = curPr;
 
   const dlProject = document.getElementById('projectList');
   if(dlProject) dlProject.innerHTML = projects.map(p=>`<option value="${esc(p)}">`).join('');
@@ -2252,18 +2279,22 @@ function renderNcSource(){
   const logByEntry = new Map(); problemLogs.forEach(l => { if(l.ncEntryId) logByEntry.set(l.ncEntryId, l); });
   if(ncsState === 'belum') list = list.filter(e => { const l = logByEntry.get(e.id); return !l || !l.rootCause; });
   else if(ncsState === 'sudah') list = list.filter(e => { const l = logByEntry.get(e.id); return l && l.rootCause; });
-  list.sort((a,b) => (b.date||'').localeCompare(a.date||''));
+  const locMap = pilotLocateMap(), locOf = e => locMap.get(projectKey(e.projectNumber)) || { d:1e9, p:0, title:'Tanpa Program' };
+  list.sort((a,b) => { const x = locOf(a), y = locOf(b); return (x.d - y.d) || (x.p - y.p) || (b.date||'').localeCompare(a.date||''); });
+  const groupCount = {}; list.forEach(e => { const t = locOf(e).title; groupCount[t] = (groupCount[t]||0) + 1; });
   document.getElementById('ncsCount').textContent = list.length ? '(' + list.length + ')' : '';
   if(!list.length){ box.innerHTML = '<div class="empty">Tidak ada entri NC di atas ' + NC_HIGH_THRESHOLD + '% untuk filter ini.</div>'; return; }
   const MAX = 50, shown = list.slice(0, MAX);
   const cut = (t,n) => { t = String(t||''); return t.length > n ? t.slice(0,n) + '…' : t; };
   const thumb = (url,label) => url ? `<img src="${esc(url)}" data-lightbox="${esc(url)}" alt="Foto ${label}" title="Foto ${label}" loading="lazy">` : '';
+  let lastGroup = null;
   box.innerHTML = shown.map(e => {
+    const gName = locOf(e).title; const head = gName !== lastGroup ? `<div class="ncs-group">📁 ${esc(gName)} <span class="n">(${groupCount[gName]})</span></div>` : ''; lastGroup = gName;
     const l = logByEntry.get(e.id), pct = entryRejectPctSafe(e);
     const stCls = l ? (l.status === 'Closed' ? 'closed' : l.status === 'In Progress' ? 'progress' : 'open') : 'none';
     const chip = l ? `<span class="ncs-chip st-${stCls}">${esc(l.status)}</span>` : '<span class="ncs-chip none">Belum ada CAP</span>';
     const rc = (l && l.rootCause) ? `<div class="ncs-rc"><b>Root Cause:</b> ${esc(cut(l.rootCause,150))}</div>` : '<div class="ncs-rc empty">Root Cause belum diisi</div>';
-    return `<div class="ncs-row ${stCls}"><div class="ncs-main">
+    return head + `<div class="ncs-row ${stCls}"><div class="ncs-main">
       <div class="ncs-top"><b class="mono">${esc(e.projectNumber||'-')}</b><span>${esc(e.machine||'-')}</span><span class="dim">${esc(entryProc(e)||'')}</span><span class="dim">${esc(e.date||'')}</span></div>
       <div class="ncs-sub">${esc(e.problemType||'-')}${e.desc ? ' — ' + esc(cut(e.desc,110)) : ''}</div>
       <div class="ncs-meta"><span class="ncs-chip red">Reject ${pct!=null ? pct.toFixed(1) : '-'}%</span><span class="ncs-chip">NC ${entryNc(e)}</span><span class="ncs-chip">QC: ${esc(e.qc||'-')}</span>${chip}</div>${rc}</div>
@@ -2286,6 +2317,7 @@ function startPlogFromNc(entryId){
   document.getElementById('plog-project').value = e.projectNumber || '';
   document.getElementById('plog-program').value = doc ? doc.title : (projectProgramMap()[normStr(e.projectNumber)] || '');
   document.getElementById('plog-phase').value = 'Pilot Production';
+  document.getElementById('plog-category').value = 'Kualitas';
   setSelectValue('plog-process', entryProc(e));
   setSelectValue('plog-machine', e.machine || '');
   document.getElementById('plog-standard').value = 'Reject ≤ ' + NC_HIGH_THRESHOLD + '%';
@@ -2308,9 +2340,10 @@ function renderProblemLogList(){
   const fph = document.getElementById('plog-filt-phase').value;
   const fs = document.getElementById('plog-filt-status').value;
 
-  let list = problemLogs.slice().sort((a,b)=> (b.date||'').localeCompare(a.date||''));
+  const fyr = document.getElementById('plog-filt-year').value;
+  let list = sortLogsByPilot(problemLogs, 'desc');
   if(fp) list = list.filter(l => normStr(l.projectNumber) === normStr(fp));
-  if(fpr) list = list.filter(l => normStr(l.program) === normStr(fpr));
+  list = plogProgramFilter(list, fyr, fpr);
   if(fph) list = list.filter(l => l.phase === fph);
   if(fs) list = list.filter(l => l.status === fs);
 
@@ -2521,7 +2554,7 @@ document.getElementById('plogForm').addEventListener('submit', async (e)=>{
     status: document.getElementById('plog-status').value, closeDate: document.getElementById('plog-closedate').value,
     verifiedBy: document.getElementById('plog-verifiedby').value.trim()
   };
-  if(!data.date || !data.projectNumber || !data.phase || !data.category || !data.problem || !data.action){ showToast('Lengkapi field wajib'); return; }
+  if(!data.date || !data.projectNumber || !data.phase || !data.category || !data.problem || (!data.action && !data.ncEntryId)){ showToast('Lengkapi field wajib'); return; }
   if(/20\d{2}|star wars|max rebo|sidekick/i.test(data.projectNumber)){
     showToast('⚠ Nomor Project salah — itu sepertinya nama Program. Gunakan kode seperti MBG 50 / PMB 181.');
     return;
@@ -2552,7 +2585,8 @@ document.getElementById('plogForm').addEventListener('submit', async (e)=>{
 });
 
 ['plog-filt-project','plog-filt-program','plog-filt-phase','plog-filt-status'].forEach(id=>{ document.getElementById(id).addEventListener('change', renderProblemLogList); });
-document.getElementById('plogClearFilter').addEventListener('click', ()=>{ ['plog-filt-project','plog-filt-program','plog-filt-phase','plog-filt-status'].forEach(id=>document.getElementById(id).value=''); renderProblemLogList(); });
+document.getElementById('plog-filt-year').addEventListener('change', renderProblemLog);   // daftar program menyempit sesuai tahun
+document.getElementById('plogClearFilter').addEventListener('click', ()=>{ ['plog-filt-project','plog-filt-year','plog-filt-program','plog-filt-phase','plog-filt-status'].forEach(id=>document.getElementById(id).value=''); renderProblemLog(); });
 document.getElementById('plogExportExcel').addEventListener('click', exportProblemLogExcel);
 
 function getFilteredProblemLogs(){
@@ -2560,9 +2594,10 @@ function getFilteredProblemLogs(){
   const fpr = document.getElementById('plog-filt-program').value;
   const fph = document.getElementById('plog-filt-phase').value;
   const fs = document.getElementById('plog-filt-status').value;
-  let list = problemLogs.slice().sort((a,b)=> (a.date||'').localeCompare(b.date||''));
+  const fyr = document.getElementById('plog-filt-year').value;
+  let list = sortLogsByPilot(problemLogs, 'asc');
   if(fp) list = list.filter(l => normStr(l.projectNumber) === normStr(fp));
-  if(fpr) list = list.filter(l => normStr(l.program) === normStr(fpr));
+  list = plogProgramFilter(list, fyr, fpr);
   if(fph) list = list.filter(l => l.phase === fph);
   if(fs) list = list.filter(l => l.status === fs);
   return list;
