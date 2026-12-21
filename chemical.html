@@ -612,6 +612,44 @@ td.reject-cell, tr.high-reject td.reject-cell{ color:var(--reject-color) !import
 .hot-badge.kel{ background:var(--red-soft); color:#c0394f; }
 .hot-badge.dit{ background:#dff6ea; color:#1f9d63; }
 .hot-badge.none{ background:var(--card-soft); color:var(--text-soft); }
+
+/* ===== Menu memancing interaktif ===== */
+.fishing-overlay{position:fixed;inset:0;z-index:1100;background:rgba(10,27,45,.72);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;}
+.fishing-overlay.hidden{display:none!important;}
+.fishing-card{width:min(620px,100%);max-height:min(92vh,820px);overflow:auto;background:#f8fcff;border:1px solid rgba(255,255,255,.7);border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.32);padding:20px;color:#24415a;}
+.fishing-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;}
+.fishing-head h2{margin:0;font-size:20px;font-weight:900;color:#23435e;}
+.fishing-close{width:38px;height:38px;border:0;border-radius:12px;background:#e8f1f7;color:#28455d;font-size:22px;cursor:pointer;}
+.fishing-scene{height:188px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(180deg,#bce9ee 0%,#66c5d4 42%,#167fa8 43%,#075477 100%);box-shadow:inset 0 -18px 30px rgba(0,40,70,.16);}
+.fishing-scene:before{content:"";position:absolute;left:-10%;right:-10%;top:38%;height:20px;background:rgba(255,255,255,.3);border-radius:50%;filter:blur(6px);animation:fishing-wave 4s ease-in-out infinite alternate;}
+.fishing-sun{position:absolute;width:58px;height:58px;border-radius:50%;background:rgba(255,245,190,.8);right:36px;top:18px;box-shadow:0 0 36px rgba(255,240,170,.65);}
+.fishing-reed{position:absolute;bottom:45%;width:7px;height:70px;background:#4e9465;border-radius:90% 0 0 0;transform-origin:bottom;}
+.fishing-reed.r1{left:25px;transform:rotate(-18deg)}.fishing-reed.r2{left:45px;height:55px;transform:rotate(13deg)}.fishing-reed.r3{right:28px;height:80px;transform:rotate(18deg)}
+.fishing-scene-fish{position:absolute;bottom:32px;font-size:27px;filter:drop-shadow(0 4px 3px rgba(0,30,50,.18));animation:fishing-swim 7s linear infinite;}
+.fishing-scene-fish.f2{bottom:75px;font-size:20px;animation-duration:10s;animation-delay:-4s;}
+.fishing-line{position:absolute;right:105px;top:0;width:2px;height:126px;background:rgba(255,255,255,.8);transform:rotate(-9deg);transform-origin:top;opacity:.85;}
+.fishing-float{position:absolute;right:91px;top:119px;width:14px;height:22px;border-radius:50% 50% 45% 45%;background:linear-gradient(#ff6c5e 0 48%,#fff 49%);box-shadow:0 2px 4px rgba(0,0,0,.2);}
+@keyframes fishing-wave{from{transform:translateX(-3%) scaleY(.8)}to{transform:translateX(3%) scaleY(1.25)}}
+@keyframes fishing-swim{0%{left:-8%;transform:scaleX(1)}48%{left:85%;transform:scaleX(1)}51%{left:85%;transform:scaleX(-1)}98%{left:-8%;transform:scaleX(-1)}100%{left:-8%;transform:scaleX(1)}}
+.fishing-status{margin:14px 0 10px;padding:12px 14px;border-radius:14px;background:#e8f4f8;color:#31566d;font-weight:800;font-size:13px;min-height:44px;display:flex;align-items:center;}
+.fishing-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.fishing-action{flex:1 1 160px;border:0;border-radius:13px;padding:12px 16px;font:800 13px 'Nunito',sans-serif;cursor:pointer;background:#3ba7c9;color:#fff;box-shadow:0 6px 14px rgba(59,167,201,.22);}
+.fishing-action.secondary{background:#e4eef4;color:#34536a;box-shadow:none;}
+.fishing-action.reel{background:#f0a43b;color:#fff;animation:fishing-pulse .65s ease-in-out infinite alternate;}
+.fishing-action:disabled{opacity:.5;cursor:not-allowed;animation:none;}
+@keyframes fishing-pulse{to{filter:brightness(1.12);transform:translateY(-2px)}}
+.fishing-stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;}
+.fishing-stat{flex:1;min-width:120px;padding:10px 12px;background:#edf5f8;border-radius:13px;}
+.fishing-stat small{display:block;color:#7692a5;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;}
+.fishing-stat strong{display:block;color:#294d65;font-size:19px;font-weight:900;margin-top:2px;}
+.fishing-log{border-top:1px solid #e2edf2;padding-top:12px;margin-top:12px;}
+.fishing-log h3{font-size:13px;margin:0 0 8px;color:#34556c;}
+.fishing-catches{display:flex;flex-direction:column;gap:6px;max-height:150px;overflow:auto;}
+.fishing-catch{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:#f0f6f8;font-size:12px;font-weight:800;color:#3a5b70;}
+.fishing-catch small{color:#7892a2;font-weight:700;}
+.fishing-hint{font-size:11px;color:#7c96a6;margin:10px 0 0;line-height:1.5;}
+@media(max-width:700px){.fishing-card{padding:15px;border-radius:20px}.fishing-scene{height:160px}.fishing-head h2{font-size:17px}}
+
 </style>
 </head>
 <body class="locked" data-page="chemical">
@@ -626,6 +664,7 @@ td.reject-cell, tr.high-reject td.reject-cell{ color:var(--reject-color) !import
   <div class="sb-spacer"></div>
   <button class="sb-btn" id="btnMenu" title="Kembali ke menu utama">☰</button>
   <button class="sb-btn" id="btnKoi" title="Ikan koi &amp; teratai: hidup / mati">🐟</button>
+  <button class="sb-btn" id="btnFishing" title="Buka menu memancing">🎣</button>
   <button class="sb-btn sb-exit" id="btnLogout" title="Keluar">⏻</button>
 </aside>
 <header class="top">
@@ -700,13 +739,19 @@ $login('btnLogout').addEventListener('click', async ()=>{
   }
   resize();
 
-  const VARIANTS = [
-    { base:'#fbf4ea', fin:'rgba(255,238,222,.72)', patches:['#f2552c','#f2552c','#f68a3c'], head:'#e8381c' },   // kohaku
-    { base:'#f58a2c', fin:'rgba(255,198,134,.72)', patches:['#fff3e2','#e23a1c','#fff3e2'], head:null },       // oranye
-    { base:'#fbf4ea', fin:'rgba(250,238,224,.72)', patches:['#f2552c','#222f48','#f2552c'], head:null },       // sanke
-    { base:'#f4be45', fin:'rgba(252,228,154,.72)', patches:['#fbe3a0','#f0952c','#fbe3a0'], head:null },       // emas
-    { base:'#26324a', fin:'rgba(130,145,172,.7)', patches:['#f2552c','#fbf4ea','#f2552c'], head:null },      // showa
-    { base:'#e9eef2', fin:'rgba(242,247,250,.78)', patches:['#ffffff','#f6a34a','#ffffff'], head:null }        // platinum
+  const SPECIES = [
+    { name:'Koi Kohaku', base:'#fbf4ea', fin:'rgba(255,238,222,.78)', patches:['#f2552c','#f2552c','#f68a3c'], head:'#e8381c', profile:[.60,.86,.98,1,.96,.86,.72,.58,.46,.36,.28,.22], tailScale:1.0, width:1.0, speed:1.0 },
+    { name:'Koi Sanke', base:'#fbf4ea', fin:'rgba(250,238,224,.78)', patches:['#f2552c','#222f48','#f2552c'], profile:[.60,.86,.98,1,.96,.86,.72,.58,.46,.36,.28,.22], tailScale:1.0, width:1.0, speed:.98 },
+    { name:'Koi Showa', base:'#26324a', fin:'rgba(130,145,172,.78)', patches:['#f2552c','#fbf4ea','#f2552c'], profile:[.60,.86,.98,1,.96,.86,.72,.58,.46,.36,.28,.22], tailScale:1.0, width:1.0, speed:.95 },
+    { name:'Koi Platinum', base:'#e9eef2', fin:'rgba(242,247,250,.82)', patches:['#ffffff','#f6a34a','#ffffff'], profile:[.60,.86,.98,1,.96,.86,.72,.58,.46,.36,.28,.22], tailScale:1.0, width:1.02, speed:.98 },
+    { name:'Mas Koki', base:'#f58a2c', fin:'rgba(255,198,134,.82)', patches:['#fff3e2','#e23a1c','#fff3e2'], profile:[.72,.96,1.08,1.14,1.08,.94,.78,.62,.48,.36,.27,.20], tailScale:1.55, width:1.2, speed:.82 },
+    { name:'Guppy', base:'#2f8bd7', fin:'rgba(255,118,190,.82)', patches:['#ff74b7','#ffd45c','#eaf7ff'], profile:[.38,.57,.73,.78,.70,.58,.46,.36,.29,.23,.18,.13], tailScale:1.8, width:.72, speed:1.25 },
+    { name:'Cupang', base:'#3152a4', fin:'rgba(235,80,160,.86)', patches:['#3ad4d0','#ec5ca7','#f7cb55'], profile:[.42,.62,.78,.82,.75,.62,.50,.39,.30,.23,.17,.12], tailScale:1.85, width:.78, speed:.92 },
+    { name:'Manfish', base:'#e9e6d8', fin:'rgba(245,240,220,.82)', patches:['#222f48','#222f48','#f6a34a'], profile:[.38,.72,1.0,1.18,1.22,1.02,.76,.52,.35,.23,.15,.10], tailScale:1.05, width:1.18, speed:.78 },
+    { name:'Discus', base:'#dd754b', fin:'rgba(255,205,150,.82)', patches:['#f4d25c','#f5eee0','#b34237'], profile:[.82,1.04,1.18,1.22,1.16,.98,.76,.55,.39,.27,.19,.13], tailScale:.82, width:1.4, speed:.72 },
+    { name:'Neon Tetra', base:'#7c9bb5', fin:'rgba(220,240,255,.72)', patches:['#20d7e8','#f04a57','#234e9b'], profile:[.32,.48,.62,.66,.60,.50,.40,.31,.24,.18,.14,.10], tailScale:1.0, width:.58, speed:1.45 },
+    { name:'Molly', base:'#171d29', fin:'rgba(80,95,115,.78)', patches:['#f3f4f6','#6c8297','#f3f4f6'], profile:[.48,.72,.88,.92,.85,.72,.58,.46,.35,.26,.19,.13], tailScale:1.15, width:.9, speed:1.0 },
+    { name:'Platy', base:'#efa52e', fin:'rgba(255,218,135,.82)', patches:['#ef543d','#fff1d1','#ef543d'], profile:[.52,.78,.94,.98,.90,.75,.58,.44,.32,.23,.16,.11], tailScale:1.1, width:.94, speed:1.05 }
   ];
   const PROFILE = [.60,.86,.98,1,.96,.86,.72,.58,.46,.36,.28,.22];
   const N = PROFILE.length;
@@ -723,11 +768,12 @@ $login('btnLogout').addEventListener('click', async ()=>{
     const small = W < 700;
     const baby = Math.random() < .22;
     const s = (small ? .7 : 1) * (baby ? rnd(.55,.7) : rnd(.85,1.25));
+    const species = pick(SPECIES);
     const f = {
-      id: ++fid, s, L: 9*s, maxW: 12.5*s,
+      id: ++fid, s, L: 9*s*(species.length||1), maxW: 12.5*s*(species.width||1),
       x: rnd(0,W), y: rnd(0,H), ang: rnd(0,TAU), speed: 0,
-      base: rnd(42,66) * (small ? .8 : 1), wave: rnd(0,6), startle: 0, sx: 0, sy: 0,
-      v: VARIANTS[i % VARIANTS.length], seg: [], patches: [], geo: null
+      base: rnd(42,66) * (small ? .8 : 1) * (species.speed||1), wave: rnd(0,6), startle: 0, sx: 0, sy: 0,
+      v: species, species, profile: species.profile || PROFILE, seg: [], patches: [], geo: null
     };
     for(let k=0;k<N;k++) f.seg.push({ x: f.x - Math.cos(f.ang)*f.L*k, y: f.y - Math.sin(f.ang)*f.L*k });
     const cnt = 3 + Math.floor(rnd(0,3));
@@ -926,11 +972,11 @@ $login('btnLogout').addEventListener('click', async ()=>{
     }
     const Lp = [], Rp = [];
     for(let k=0;k<N;k++){
-      const w = PROFILE[k]*f.maxW;
+      const w = f.profile[k]*f.maxW;
       Lp.push({ x:P[k].x + P[k].nx*w, y:P[k].y + P[k].ny*w });
       Rp.push({ x:P[k].x - P[k].nx*w, y:P[k].y - P[k].ny*w });
     }
-    const a0 = P[0].a, w0 = PROFILE[0]*f.maxW;
+    const a0 = P[0].a, w0 = f.profile[0]*f.maxW;
     const tip = { x:P[0].x + Math.cos(a0)*w0*1.05, y:P[0].y + Math.sin(a0)*w0*1.05 };
     const e = P[N-1], tailEnd = { x:e.x - Math.cos(e.a)*2*s, y:e.y - Math.sin(e.a)*2*s };
     const outline = [tip, ...Lp, tailEnd, ...Rp.slice().reverse()];
@@ -952,7 +998,7 @@ $login('btnLogout').addEventListener('click', async ()=>{
   function drawFish(f){
     const s = f.s, { P, outline } = f.geo, v = f.v;
     // --- sirip ekor
-    const e = P[N-1], ta = e.a + Math.PI, Lt = 36*s;
+    const e = P[N-1], ta = e.a + Math.PI, Lt = 36*s*(f.species.tailScale||1);
     const sw = Math.sin(f.wave - N*.55 - .7) * Lt*.38;
     const dx = Math.cos(ta), dy = Math.sin(ta), nx = e.nx, ny = e.ny;
     const at = (d,l)=>({ x:e.x + dx*d + nx*l, y:e.y + dy*d + ny*l });
@@ -967,7 +1013,7 @@ $login('btnLogout').addEventListener('click', async ()=>{
     ctx.fillStyle = v.fin; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = .8; ctx.stroke();
     // --- sirip dada
     for(const sg of [1,-1]){
-      const p = P[2], bw = PROFILE[2]*f.maxW*.92;
+      const p = P[2], bw = f.profile[2]*f.maxW*.92;
       const bx = p.x + p.nx*sg*bw, by = p.y + p.ny*sg*bw;
       const fa = p.a + Math.PI - sg*(.7 + Math.sin(f.wave*.5 + sg)*.28), rx = 11*s;
       ctx.beginPath();
@@ -980,8 +1026,8 @@ $login('btnLogout').addEventListener('click', async ()=>{
     for(const pt of f.patches){                                   // bercak warna
       const i = Math.min(N-2, Math.floor(pt.u)), fr = pt.u - i;
       const A = P[i], B = P[i+1];
-      const cx = A.x + (B.x-A.x)*fr + A.nx*pt.off*PROFILE[i]*f.maxW;
-      const cy = A.y + (B.y-A.y)*fr + A.ny*pt.off*PROFILE[i]*f.maxW;
+      const cx = A.x + (B.x-A.x)*fr + A.nx*pt.off*f.profile[i]*f.maxW;
+      const cy = A.y + (B.y-A.y)*fr + A.ny*pt.off*f.profile[i]*f.maxW;
       ctx.beginPath(); ctx.ellipse(cx, cy, pt.rx, pt.ry, A.a, 0, TAU); ctx.fillStyle = pt.col; ctx.fill();
     }
     ctx.beginPath(); ctx.moveTo(P[1].x, P[1].y);                  // kilau di punggung
@@ -993,7 +1039,7 @@ $login('btnLogout').addEventListener('click', async ()=>{
     // --- mata
     const h = { x:(P[0].x+P[1].x)/2, y:(P[0].y+P[1].y)/2, nx:P[0].nx, ny:P[0].ny };
     for(const sg of [1,-1]){
-      ctx.beginPath(); ctx.arc(h.x + h.nx*sg*PROFILE[0]*f.maxW*.78, h.y + h.ny*sg*PROFILE[0]*f.maxW*.78, 2*s, 0, TAU);
+      ctx.beginPath(); ctx.arc(h.x + h.nx*sg*f.profile[0]*f.maxW*.78, h.y + h.ny*sg*f.profile[0]*f.maxW*.78, 2*s, 0, TAU);
       ctx.fillStyle = '#18263a'; ctx.fill();
     }
   }
@@ -1035,7 +1081,7 @@ $login('btnLogout').addEventListener('click', async ()=>{
   }
 
   /* ---------- interaksi ---------- */
-  const isUI = t => !!(t && t.closest && t.closest('button,a,input,select,textarea,label,summary,.sb-btn,.btn,.login-card,.lightbox'));
+  const isUI = t => !!(t && t.closest && t.closest('button,a,input,select,textarea,label,summary,.sb-btn,.btn,.login-card,.lightbox,.fishing-overlay'));
   window.addEventListener('pointermove', e=>{
     if(e.pointerType === 'touch') return;
     mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true;
@@ -1082,5 +1128,78 @@ $login('btnLogout').addEventListener('click', async ()=>{
   });
 })();
 </script>
+
+<!-- MENU MEMANCING -->
+<div id="fishingModal" class="fishing-overlay hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="fishingTitle">
+  <section class="fishing-card">
+    <div class="fishing-head"><h2 id="fishingTitle">🎣 Kolam Memancing</h2><button type="button" class="fishing-close" id="fishingClose" aria-label="Tutup">×</button></div>
+    <div class="fishing-scene" aria-hidden="true"><span class="fishing-sun"></span><i class="fishing-reed r1"></i><i class="fishing-reed r2"></i><i class="fishing-reed r3"></i><span class="fishing-scene-fish">🐠</span><span class="fishing-scene-fish f2">🐟</span><span class="fishing-line" id="fishingLine"></span><span class="fishing-float" id="fishingFloat"></span></div>
+    <div class="fishing-status" id="fishingStatus" aria-live="polite">Siapkan pancing. Tekan “Lempar Pancing” dan tunggu ikan menyambar umpan.</div>
+    <div class="fishing-actions"><button type="button" class="fishing-action" id="fishingCast">🎣 Lempar Pancing</button><button type="button" class="fishing-action reel hidden" id="fishingReel">⚡ TARIK SEKARANG!</button><button type="button" class="fishing-action secondary hidden" id="fishingAgain">Coba Lagi</button></div>
+    <div class="fishing-stats"><div class="fishing-stat"><small>Total Tangkapan</small><strong id="fishingTotal">0</strong></div><div class="fishing-stat"><small>Rekor Terbesar</small><strong id="fishingRecord">—</strong></div></div>
+    <div class="fishing-log"><h3>🐟 Hasil Pancing Terakhir</h3><div class="fishing-catches" id="fishingCatchList"><div class="fishing-catch"><span>Belum ada tangkapan</span><small>Mulai memancing!</small></div></div></div>
+    <p class="fishing-hint">Tips: Setelah pelampung bergerak dan muncul tanda ikan menyambar, tekan “TARIK SEKARANG!” sebelum waktunya habis. Setiap lemparan memiliki peluang mendapatkan jenis ikan dan ukuran yang berbeda.</p>
+  </section>
+</div>
+
+
+<script>
+/* ============ MINI GAME MEMANCING ============ */
+(function(){
+  const modal=document.getElementById('fishingModal');
+  const openBtn=document.getElementById('btnFishing');
+  if(!modal || !openBtn) return;
+  const $=id=>document.getElementById(id);
+  const status=$('fishingStatus'), cast=$('fishingCast'), reel=$('fishingReel'), again=$('fishingAgain');
+  const totalEl=$('fishingTotal'), recordEl=$('fishingRecord'), list=$('fishingCatchList');
+  const line=$('fishingLine'), float=$('fishingFloat');
+  const species=[
+    {name:'Ikan Koi',emoji:'🐟',min:18,max:48,weight:16,rarity:'Umum'},
+    {name:'Mas Koki',emoji:'🐠',min:8,max:22,weight:18,rarity:'Umum'},
+    {name:'Guppy',emoji:'🐟',min:2,max:6,weight:15,rarity:'Umum'},
+    {name:'Cupang',emoji:'🐠',min:4,max:9,weight:12,rarity:'Umum'},
+    {name:'Neon Tetra',emoji:'🐟',min:3,max:7,weight:14,rarity:'Umum'},
+    {name:'Manfish',emoji:'🐠',min:9,max:20,weight:9,rarity:'Langka'},
+    {name:'Discus',emoji:'🐠',min:10,max:21,weight:6,rarity:'Langka'},
+    {name:'Lele',emoji:'🐟',min:15,max:45,weight:5,rarity:'Langka'},
+    {name:'Nila',emoji:'🐟',min:16,max:38,weight:4,rarity:'Langka'},
+    {name:'Arwana',emoji:'🐉',min:35,max:85,weight:1,rarity:'Sangat Langka'}
+  ];
+  let state='idle', biteTimer=null, missTimer=null, biteAt=0, catches=[];
+  const key='paperQcFishingV1';
+  function load(){try{const d=JSON.parse(localStorage.getItem(key)||'{}');catches=Array.isArray(d.catches)?d.catches:[];}catch(e){catches=[];}}
+  function save(){try{localStorage.setItem(key,JSON.stringify({catches:catches.slice(0,50)}));}catch(e){}}
+  function weightedFish(){let n=Math.random()*species.reduce((s,x)=>s+x.weight,0);for(const f of species){n-=f.weight;if(n<=0)return f;}return species[0];}
+  function render(){
+    totalEl.textContent=String(catches.length);
+    const best=catches.reduce((a,b)=>!a||b.size>a.size?b:a,null);
+    recordEl.textContent=best?`${best.size} cm`:'—';
+    if(!catches.length){list.innerHTML='<div class="fishing-catch"><span>Belum ada tangkapan</span><small>Mulai memancing!</small></div>';return;}
+    list.innerHTML=catches.slice(0,8).map(c=>`<div class="fishing-catch"><span>${c.emoji} ${c.name} <small>· ${c.rarity}</small></span><small>${c.size} cm</small></div>`).join('');
+  }
+  function clearTimers(){clearTimeout(biteTimer);clearTimeout(missTimer);biteTimer=missTimer=null;}
+  function resetControls(){state='idle';cast.classList.remove('hidden');cast.disabled=false;cast.textContent='🎣 Lempar Pancing';reel.classList.add('hidden');again.classList.add('hidden');line.style.height='126px';float.style.top='119px';float.style.background='linear-gradient(#ff6c5e 0 48%,#fff 49%)';}
+  function open(){modal.classList.remove('hidden');modal.setAttribute('aria-hidden','false');load();render();status.textContent='Siapkan pancing. Tekan “Lempar Pancing” dan tunggu ikan menyambar umpan.';resetControls();}
+  function close(){clearTimers();modal.classList.add('hidden');modal.setAttribute('aria-hidden','true');resetControls();}
+  function castLine(){
+    clearTimers();state='waiting';cast.disabled=true;cast.textContent='⏳ Menunggu sambaran…';reel.classList.add('hidden');again.classList.add('hidden');
+    status.textContent='Umpan sudah dilempar. Perhatikan pelampung, ikan bisa menyambar kapan saja.';
+    biteTimer=setTimeout(()=>{
+      state='bite';biteAt=Date.now();status.textContent='🐟 IKAN MENYAMBAR! Tarik pancing sekarang!';cast.classList.add('hidden');reel.classList.remove('hidden');line.style.height='148px';float.style.top='141px';float.style.background='linear-gradient(#ff3e35 0 48%,#fff 49%)';
+      missTimer=setTimeout(()=>{if(state!=='bite')return;state='miss';reel.classList.add('hidden');again.classList.remove('hidden');status.textContent='Yah, ikan terlepas! Coba lempar pancing lagi.';},1450);
+    },2200+Math.random()*4800);
+  }
+  function catchFish(){
+    if(state!=='bite')return;clearTimers();state='caught';const f=weightedFish();const size=Math.round((f.min+Math.random()*(f.max-f.min))*10)/10;
+    const c={name:f.name,emoji:f.emoji,size,rarity:f.rarity,at:new Date().toISOString()};catches.unshift(c);catches=catches.slice(0,50);save();render();
+    status.textContent=`🎉 Berhasil! ${f.name} tertangkap dengan ukuran ${size} cm.`;reel.classList.add('hidden');again.classList.remove('hidden');line.style.height='126px';float.style.top='119px';
+  }
+  openBtn.addEventListener('click',open);$('fishingClose').addEventListener('click',close);cast.addEventListener('click',castLine);reel.addEventListener('click',catchFish);again.addEventListener('click',()=>{resetControls();status.textContent='Siap! Lempar kembali pancing Anda.';});
+  modal.addEventListener('click',e=>{if(e.target===modal)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.classList.contains('hidden'))close();});
+  load();render();
+})();
+</script>
+
 </body>
 </html>

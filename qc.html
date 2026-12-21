@@ -670,6 +670,70 @@ body[data-page="qc"] [data-tab="problemlog"]{ display:none !important; }
 .item-table td{ padding:9px 8px; border-bottom:1px solid var(--line-2); vertical-align:top; }
 .item-table .dim{ color:var(--text-dim); font-weight:600; font-size:12px; }
 @media(max-width:700px){ .item-table{ display:block; overflow-x:auto; white-space:nowrap; } }
+
+/* LAR */
+.lar-mode-switch{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;}
+.lar-mode-switch .btn.active{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;}
+.lar-defect-grid{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:8px;}
+.lar-defect-choice{display:flex;align-items:center;gap:8px;background:var(--card-soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0;margin:0;}
+.lar-defect-choice input[type=checkbox]{width:16px;height:16px;accent-color:var(--blue);flex:0 0 auto;}
+.lar-defect-choice span{font-size:12px;font-weight:700;color:var(--text);flex:1;line-height:1.2;}
+.lar-defect-choice input[type=number]{width:76px;min-width:76px;padding:7px 8px;font-size:12px;}
+.lar-preview{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 14px;}
+.lar-preview .kpi{min-width:150px;flex:1;}
+.lar-table-wrap{overflow-x:auto;width:100%;}
+.lar-table-wrap table{min-width:900px;}
+.lar-status{display:inline-block;padding:3px 9px;border-radius:8px;font-size:11px;font-weight:800;}
+.lar-status.ok{background:var(--green-soft);color:#249765;}
+.lar-status.ng{background:var(--red-soft);color:#d84f65;}
+.lar-form-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.lar-filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.lar-filter-row select,.lar-filter-row input{max-width:160px;}
+.lar-dashboard-filters{align-items:end;padding:12px;background:var(--card-soft);border:1px solid var(--line);border-radius:14px;}
+.lar-dashboard-filters label{font-size:10.5px;white-space:nowrap;}
+.lar-dashboard-filters input[type=date]{min-width:135px;}
+@media(max-width:700px){.lar-dashboard-filters>*{flex:1 1 42%;max-width:none!important}.lar-dashboard-filters button{flex:1 1 100%;}.lar-dashboard-filters #larExportBtn{margin-left:0!important;}}
+.lar-note{font-size:11.5px;color:var(--text-dim);font-weight:600;margin-top:8px;}
+@media(max-width:900px){.lar-defect-grid{grid-template-columns:repeat(2,minmax(150px,1fr));}}
+@media(max-width:700px){.lar-defect-grid{grid-template-columns:1fr;}.lar-preview .kpi{min-width:calc(50% - 8px);}}
+
+/* ===== Menu memancing interaktif ===== */
+.fishing-overlay{position:fixed;inset:0;z-index:1100;background:rgba(10,27,45,.72);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;}
+.fishing-overlay.hidden{display:none!important;}
+.fishing-card{width:min(620px,100%);max-height:min(92vh,820px);overflow:auto;background:#f8fcff;border:1px solid rgba(255,255,255,.7);border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.32);padding:20px;color:#24415a;}
+.fishing-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;}
+.fishing-head h2{margin:0;font-size:20px;font-weight:900;color:#23435e;}
+.fishing-close{width:38px;height:38px;border:0;border-radius:12px;background:#e8f1f7;color:#28455d;font-size:22px;cursor:pointer;}
+.fishing-scene{height:188px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(180deg,#bce9ee 0%,#66c5d4 42%,#167fa8 43%,#075477 100%);box-shadow:inset 0 -18px 30px rgba(0,40,70,.16);}
+.fishing-scene:before{content:"";position:absolute;left:-10%;right:-10%;top:38%;height:20px;background:rgba(255,255,255,.3);border-radius:50%;filter:blur(6px);animation:fishing-wave 4s ease-in-out infinite alternate;}
+.fishing-sun{position:absolute;width:58px;height:58px;border-radius:50%;background:rgba(255,245,190,.8);right:36px;top:18px;box-shadow:0 0 36px rgba(255,240,170,.65);}
+.fishing-reed{position:absolute;bottom:45%;width:7px;height:70px;background:#4e9465;border-radius:90% 0 0 0;transform-origin:bottom;}
+.fishing-reed.r1{left:25px;transform:rotate(-18deg)}.fishing-reed.r2{left:45px;height:55px;transform:rotate(13deg)}.fishing-reed.r3{right:28px;height:80px;transform:rotate(18deg)}
+.fishing-scene-fish{position:absolute;bottom:32px;font-size:27px;filter:drop-shadow(0 4px 3px rgba(0,30,50,.18));animation:fishing-swim 7s linear infinite;}
+.fishing-scene-fish.f2{bottom:75px;font-size:20px;animation-duration:10s;animation-delay:-4s;}
+.fishing-line{position:absolute;right:105px;top:0;width:2px;height:126px;background:rgba(255,255,255,.8);transform:rotate(-9deg);transform-origin:top;opacity:.85;}
+.fishing-float{position:absolute;right:91px;top:119px;width:14px;height:22px;border-radius:50% 50% 45% 45%;background:linear-gradient(#ff6c5e 0 48%,#fff 49%);box-shadow:0 2px 4px rgba(0,0,0,.2);}
+@keyframes fishing-wave{from{transform:translateX(-3%) scaleY(.8)}to{transform:translateX(3%) scaleY(1.25)}}
+@keyframes fishing-swim{0%{left:-8%;transform:scaleX(1)}48%{left:85%;transform:scaleX(1)}51%{left:85%;transform:scaleX(-1)}98%{left:-8%;transform:scaleX(-1)}100%{left:-8%;transform:scaleX(1)}}
+.fishing-status{margin:14px 0 10px;padding:12px 14px;border-radius:14px;background:#e8f4f8;color:#31566d;font-weight:800;font-size:13px;min-height:44px;display:flex;align-items:center;}
+.fishing-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.fishing-action{flex:1 1 160px;border:0;border-radius:13px;padding:12px 16px;font:800 13px 'Nunito',sans-serif;cursor:pointer;background:#3ba7c9;color:#fff;box-shadow:0 6px 14px rgba(59,167,201,.22);}
+.fishing-action.secondary{background:#e4eef4;color:#34536a;box-shadow:none;}
+.fishing-action.reel{background:#f0a43b;color:#fff;animation:fishing-pulse .65s ease-in-out infinite alternate;}
+.fishing-action:disabled{opacity:.5;cursor:not-allowed;animation:none;}
+@keyframes fishing-pulse{to{filter:brightness(1.12);transform:translateY(-2px)}}
+.fishing-stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;}
+.fishing-stat{flex:1;min-width:120px;padding:10px 12px;background:#edf5f8;border-radius:13px;}
+.fishing-stat small{display:block;color:#7692a5;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;}
+.fishing-stat strong{display:block;color:#294d65;font-size:19px;font-weight:900;margin-top:2px;}
+.fishing-log{border-top:1px solid #e2edf2;padding-top:12px;margin-top:12px;}
+.fishing-log h3{font-size:13px;margin:0 0 8px;color:#34556c;}
+.fishing-catches{display:flex;flex-direction:column;gap:6px;max-height:150px;overflow:auto;}
+.fishing-catch{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:#f0f6f8;font-size:12px;font-weight:800;color:#3a5b70;}
+.fishing-catch small{color:#7892a2;font-weight:700;}
+.fishing-hint{font-size:11px;color:#7c96a6;margin:10px 0 0;line-height:1.5;}
+@media(max-width:700px){.fishing-card{padding:15px;border-radius:20px}.fishing-scene{height:160px}.fishing-head h2{font-size:17px}}
+
 </style>
 </head>
 <body class="locked" data-page="qc" data-default-tab="ringkasan">
@@ -687,6 +751,7 @@ body[data-page="qc"] [data-tab="problemlog"]{ display:none !important; }
   <div class="sb-brand">🏭</div>
   <button class="sb-btn active" data-tab="ringkasan" title="Ringkasan">🏠</button>
   <button class="sb-btn" data-tab="pilot" title="Monitoring Pilot">🎯</button>
+  <button class="sb-btn" data-tab="lar" title="LAR">📈</button>
   <button class="sb-btn" data-tab="monitor" title="Rekap NC">📊</button>
   <button class="sb-btn" data-tab="problemlog" title="Problem Log">📋</button>
   <button class="sb-btn" data-tab="input" title="Input Harian">➕</button>
@@ -696,6 +761,7 @@ body[data-page="qc"] [data-tab="problemlog"]{ display:none !important; }
   <div class="sb-spacer"></div>
   <button class="sb-btn" id="btnMenu" title="Kembali ke menu utama">☰</button>
   <button class="sb-btn" id="btnKoi" title="Ikan koi &amp; teratai: hidup / mati (klik 2x di layar = beri makan)">🐟</button>
+  <button class="sb-btn" id="btnFishing" title="Buka menu memancing">🎣</button>
   <button class="sb-btn sb-exit" id="btnLogout" title="Keluar">⏻</button>
 </aside>
 
@@ -727,6 +793,7 @@ body[data-page="qc"] [data-tab="problemlog"]{ display:none !important; }
   <nav class="tabs">
     <button class="tab-btn active" data-tab="ringkasan">Ringkasan</button>
     <button class="tab-btn" data-tab="pilot">Monitoring Pilot</button>
+    <button class="tab-btn" data-tab="lar">Daily LAR</button>
     <button class="tab-btn" data-tab="monitor">Rekap NC Project</button>
     <button class="tab-btn" data-tab="problemlog">Problem Log</button>
     <button class="tab-btn" data-tab="input">Input Harian</button>
@@ -1037,6 +1104,103 @@ body[data-page="qc"] [data-tab="problemlog"]{ display:none !important; }
     <div class="panel"><h2>Entri Hari Ini <span class="n" id="todayCount"></span></h2><div id="todayList"><div class="empty">Belum ada entri.</div></div></div>
   </section>
 
+  <section id="tab-lar" class="hidden">
+    <div class="panel">
+      <h2>Pencatatan LAR <span class="n">Input Daily Process dan Inspection List secara terpisah</span></h2>
+      <div class="lar-mode-switch" role="group" aria-label="Pilih jenis input LAR">
+        <button type="button" class="btn small active" id="larShowDailyBtn" data-lar-mode="daily">＋ Input Daily Process</button>
+        <button type="button" class="btn ghost small" id="larShowInspectionBtn" data-lar-mode="inspection">＋ Input Inspection</button>
+      </div>
+
+      <div id="larDailyFormPanel">
+        <h2 style="font-size:13px;margin:0 0 12px;">Input Daily Process <span class="n">Rekap jumlah lot per kelompok proses dan tanggal</span></h2>
+        <form id="larDailyForm">
+          <input type="hidden" id="lar-daily-id">
+          <div class="form-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+            <div class="field"><label>Tanggal</label><input type="date" id="lar-daily-date" required></div>
+            <div class="field"><label>Process Group</label><select id="lar-daily-group" required><option value="">- Pilih kelompok proses -</option></select></div>
+            <div class="field"><label>Inspected Lot</label><input type="number" id="lar-daily-inspected" min="0" step="1" placeholder="0" required></div>
+            <div class="field"><label>Passed Lot (sebelum NG Inspection)</label><input type="number" id="lar-daily-passed" min="0" step="1" placeholder="0" required></div>
+          </div>
+          <div class="lar-preview">
+            <div class="kpi blue"><div class="kpi-label">INSPECTED LOT</div><div class="kpi-value" id="larDailyPreviewInspected">0</div><div class="kpi-sub">Jumlah lot yang diperiksa</div></div>
+            <div class="kpi green"><div class="kpi-label">PASSED LOT AKTUAL</div><div class="kpi-value" id="larDailyPreviewPassed">0</div><div class="kpi-sub" id="larDailyPreviewPassedSub">Setelah pengurangan NG Inspection</div></div>
+            <div class="kpi purple"><div class="kpi-label">DAILY LAR</div><div class="kpi-value" id="larDailyPreviewRate">0.00%</div><div class="kpi-sub">Passed Lot ÷ Inspected Lot</div></div>
+          </div>
+          <div class="lar-form-actions">
+            <button type="submit" class="btn" id="larDailySaveBtn">Simpan Daily Process</button>
+            <button type="button" class="btn ghost" id="larDailyCancelBtn" style="display:none;">Batal Edit</button>
+            <span id="larDailyFormMsg" style="font-size:12px;color:var(--text-dim);font-weight:700;"></span>
+          </div>
+        </form>
+      </div>
+
+      <div id="larInspectionFormPanel" class="hidden">
+        <h2 style="font-size:13px;margin:0 0 12px;">Input Inspection List <span class="n">Data inspeksi detail, terpisah dari input Daily Process</span></h2>
+        <form id="larForm">
+          <input type="hidden" id="lar-id">
+          <div class="form-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+            <div class="field"><label>Tanggal Inspeksi</label><input type="date" id="lar-date" required></div>
+            <div class="field"><label>Process / Area</label><input type="text" id="lar-process" list="larProcessNames" placeholder="Contoh: Folder Glue 1" autocomplete="off" required><datalist id="larProcessNames"></datalist></div>
+            <div class="field"><label>Part Description</label><input type="text" id="lar-part" placeholder="Nama material / part" required></div>
+            <div class="field"><label>Datecode</label><input type="text" id="lar-datecode" placeholder="Datecode (opsional)"></div>
+            <div class="field"><label>P/N (Pallet Number)</label><input type="text" id="lar-pallet" placeholder="Nomor pallet / P/N"></div>
+            <div class="field"><label>Shift</label><select id="lar-shift"><option value="">- Pilih shift -</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="1|2">1|2</option><option value="2|3">2|3</option><option value="1|2|3">1|2|3</option></select></div>
+            <div class="field"><label>Lot Size</label><input type="number" id="lar-lotsize" min="0" step="1" placeholder="Jumlah lot / pcs" required></div>
+            <div class="field"><label>Sample Size</label><input type="number" id="lar-samplesize" min="1" step="1" placeholder="Jumlah sampel" required></div>
+            <div class="field"><label>PIC QC <span class="n">(pilih daftar atau ketik nama baru)</span></label><input type="text" id="lar-pic" list="larPicOptions" placeholder="Pilih atau ketik nama QC" autocomplete="off" required><datalist id="larPicOptions"></datalist></div>
+          </div>
+          <div class="lar-note" style="margin-top:-4px;margin-bottom:12px;">Jika hasil inspeksi menjadi NG, sistem otomatis mengurangi 1 Passed Lot pada Daily Process dengan tanggal dan kelompok proses yang sesuai. Kelompok proses dikenali otomatis dari nama Process / Area (contoh: Polar, Striping, Folder Glue, KMD, dan Card Machine).</div>
+          <div class="field" style="margin-top:8px;">
+            <label>Jenis Defect <span class="n">(pilih satu atau lebih; kolom jumlah muncul pada pilihan)</span></label>
+            <div class="lar-defect-grid" id="larDefectFields"></div>
+          </div>
+          <div class="lar-preview">
+            <div class="kpi blue"><div class="kpi-label">NG QTY (otomatis)</div><div class="kpi-value" id="larPreviewNg">0</div><div class="kpi-sub">Total seluruh kategori defect</div></div>
+            <div class="kpi amber"><div class="kpi-label">NG RATE</div><div class="kpi-value" id="larPreviewRate">0.00%</div><div class="kpi-sub">NG Qty ÷ Sample Size</div></div>
+            <div class="kpi green" id="larPreviewResultCard"><div class="kpi-label">INSPECT RESULT</div><div class="kpi-value" id="larPreviewResult">OK</div><div class="kpi-sub">NG apabila NG Rate lebih dari 3.5%</div></div>
+          </div>
+          <div class="lar-form-actions">
+            <button type="submit" class="btn" id="larSaveBtn">Simpan Inspection List</button>
+            <button type="button" class="btn ghost" id="larCancelBtn" style="display:none;">Batal Edit</button>
+            <span id="larFormMsg" style="font-size:12px;color:var(--text-dim);font-weight:700;"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Daily LAR Summary <span class="n">Dihitung dari input Daily Process</span></h2>
+      <div class="lar-filter-row lar-dashboard-filters">
+        <label style="margin:0;">Bulan</label><select id="lar-filter-month"></select>
+        <label style="margin:0;">Tahun</label><input type="number" id="lar-filter-year" min="2000" max="2100" step="1">
+        <label style="margin:0;">Dari</label><input type="date" id="lar-filter-from" title="Tanggal mulai">
+        <label style="margin:0;">Sampai</label><input type="date" id="lar-filter-to" title="Tanggal akhir">
+        <label style="margin:0;">Process</label><select id="lar-filter-process"><option value="">Semua Process</option></select>
+        <label style="margin:0;">Urutkan</label><select id="lar-sort-mode">
+          <option value="date_desc">Tanggal terbaru</option><option value="date_asc">Tanggal terlama</option>
+          <option value="process_asc">Process A–Z</option><option value="process_desc">Process Z–A</option>
+        </select>
+        <button type="button" class="btn ghost small" id="larRefreshBtn">Terapkan</button>
+        <button type="button" class="btn ghost small" id="larClearFiltersBtn">Reset Filter</button>
+        <button type="button" class="btn small" id="larExportBtn" style="margin-left:auto;">📊 Export Excel sesuai format LAR</button>
+      </div>
+      <div class="kpi-grid" id="larKpiGrid"></div>
+      <div class="lar-table-wrap" style="margin-top:14px;"><table id="larDailyTable"></table></div>
+      <div class="lar-note">Daily LAR = Passed Lot aktual ÷ Inspected Lot. Setiap Inspection List berstatus NG akan mengurangi Passed Lot sebanyak 1 lot pada tanggal dan kelompok proses yang cocok. Passed Lot yang diinput pada Daily Process dianggap sebagai nilai sebelum pengurangan NG Inspection.</div>
+    </div>
+
+    <div class="panel">
+      <h2>Daily Process Records <span class="n" id="larDailyRecordCount"></span></h2>
+      <div class="lar-table-wrap"><table id="larDailyProcessTable"></table></div>
+    </div>
+
+    <div class="panel">
+      <h2>Inspection List Records <span class="n" id="larRecordCount"></span></h2>
+      <div class="lar-table-wrap"><table id="larInspectionTable"></table></div>
+    </div>
+  </section>
+
   <section id="tab-galeri" class="hidden">
     <div class="panel"><h2>Galeri Foto Problem &amp; NC</h2><div class="gallery-grid" id="galleryGrid"></div></div>
   </section>
@@ -1117,6 +1281,10 @@ let master = { mesin: [], qc: [], proses: [], lokasiSortir: [] };
 let projectProcess = [];
 let entries = [];
 let problemLogs = [];
+let larInspections = [];
+let larDailyProcesses = [];
+let larTableAvailable = true;
+let larDailyTableAvailable = true;
 let currentAnchor = mondayOf(new Date());
 let periodMode = 'week';
 let customStart = null, customEnd = null;
@@ -1216,6 +1384,33 @@ async function loadAll(){
       ncEntryId: r.nc_entry_id || ''
     }));
   }catch(err){ console.error('Gagal memuat problem_logs:', err); problemLogs = []; }
+  try{
+    const larRows=[]; let larPage=0;
+    while(true){
+      const from=larPage*1000, to=from+999;
+      const { data, error } = await sb.from('qc_lar_inspections').select('*').order('inspection_date',{ascending:false}).range(from,to);
+      if(error) throw error;
+      larRows.push(...(data||[]));
+      if(!data || data.length<1000) break;
+      larPage++;
+    }
+    larInspections = larRows.map(larRowToEntry);
+    larTableAvailable = true;
+  }catch(err){
+    console.error('Gagal memuat qc_lar_inspections:', err);
+    larInspections = []; larTableAvailable = false;
+    showToast('Tabel Inspection List belum tersedia. Jalankan SUPABASE_LAR_SETUP.sql satu kali di Supabase.');
+  }
+  try{
+    const { data, error } = await sb.from('qc_lar_daily_processes').select('*').order('process_date',{ascending:false});
+    if(error) throw error;
+    larDailyProcesses = (data||[]).map(larDailyRowToEntry);
+    larDailyTableAvailable = true;
+  }catch(err){
+    console.error('Gagal memuat qc_lar_daily_processes:', err);
+    larDailyProcesses = []; larDailyTableAvailable = false;
+    showToast('Tabel Daily Process belum tersedia. Jalankan SQL update LAR di Supabase.');
+  }
   await loadPilot();
   dataReady = true;
 }
@@ -1234,6 +1429,7 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
     if(btn.dataset.tab==='monitor') renderMonitor();
     if(btn.dataset.tab==='pilot') renderPilot();
     if(btn.dataset.tab==='problemlog') renderProblemLog();
+    if(btn.dataset.tab==='lar') renderLAR();
   });
 });
 
@@ -2802,6 +2998,462 @@ async function exportProblemLogExcel(){
   finally { btn.disabled = false; btn.textContent = originalText; }
 }
 
+/* ============ DAILY LAR + INSPECTION LIST ============ */
+const LAR_GROUPS = [
+  'Polar Process','Print Process','Diecut Process','Striping Process','Folder Glue Process',
+  'Folding Process (KMD, MBO)','Card Process','Lamination Process','Set page Sketchpad Process','Emboss Process'
+];
+const LAR_PROCESS_NAMES = [
+  'Polar A','Polar B','Auto Striping 1','Auto Striping 2','Striping Window','Manual Striping',
+  'Folder Glue 1','Folder Glue 2','Folder Glue 3','Window Bit','KMD 1','KMD 2','Manual Folding',
+  'Card Machine 1','Card Machine 2','Card Machine 3'
+];
+const LAR_MONTHS = ['Jan','Feb','March','April','May','June','July','Aug','Sep','Oct','Nov','Des'];
+const LAR_DEFECTS = [
+  {key:'color_printing',label:'Color printing'},
+  {key:'white_marks_spots',label:'White Marks / Spots'},
+  {key:'rough_cutting_result',label:'Rough cutting result'},
+  {key:'scoreline_broken_canal',label:'Scoreline (Broken Canal)'},
+  {key:'off_register',label:'Off register'},
+  {key:'dent',label:'Dent'},
+  {key:'overglue_unglue',label:'Overglue & Unglue'},
+  {key:'dirty_smudging',label:'Dirty & Smudging'},
+  {key:'unregister_lamination',label:'Unregister lamination'},
+  {key:'ripped',label:'Ripped'},
+  {key:'slanted_folds',label:'Slanted folds'},
+  {key:'scratch',label:'Scratch'},
+  {key:'other',label:'Other'}
+];
+let larEditingId = '';
+let larDailyEditingId = '';
+function larRowToEntry(r){
+  return {
+    id:r.id, date:String(r.inspection_date||'').slice(0,10), process:r.process||'', larGroup:'',
+    part:r.part_description||'', datecode:r.datecode||'', pallet:r.pallet_number||'', shift:r.shift||'',
+    lotSize:Number(r.lot_size)||0, sampleSize:Number(r.sample_size)||0, ngQty:Number(r.ng_qty)||0,
+    ngRate:Number(r.ng_rate)||0, result:r.inspect_result||'OK', pic:r.pic_qc||'',
+    week:Number(r.week)||0, month:Number(r.month)||0,
+    defects:(r.defects && typeof r.defects==='object') ? r.defects : {}
+  };
+}
+function larDailyRowToEntry(r){
+  return {id:r.id,date:String(r.process_date||'').slice(0,10),processGroup:r.process_group||'',
+    inspectedLot:Number(r.inspected_lot)||0,passedLot:Number(r.passed_lot)||0};
+}
+function larWeekInMonth(iso){
+  if(!iso) return 0;
+  const d = new Date(iso+'T00:00:00');
+  const first = new Date(d.getFullYear(),d.getMonth(),1);
+  const mondayOffset=(first.getDay()+6)%7;
+  return Math.ceil((d.getDate()+mondayOffset)/7);
+}
+function larMonthYear(){
+  const m = Number(document.getElementById('lar-filter-month').value)||new Date().getMonth()+1;
+  const y = Number(document.getElementById('lar-filter-year').value)||new Date().getFullYear();
+  return {month:m,year:y};
+}
+function larProcessGroupForArea(area){
+  const v=normStr(area).toLowerCase().replace(/[_-]+/g,' ');
+  if(!v)return '';
+  if(LAR_GROUPS.some(g=>g.toLowerCase()===v))return LAR_GROUPS.find(g=>g.toLowerCase()===v)||'';
+  if(/polar|poolar|poler/.test(v))return 'Polar Process';
+  if(/strip|strping|strioing|strpiing|srip/.test(v))return 'Striping Process';
+  if(/folder\s*glue|foldcer\s*glue|folader\s*glue|window\s*bit/.test(v))return 'Folder Glue Process';
+  if(/\bkmd\b|\bmbo\b|manual\s*fold|\bfolding\b/.test(v))return 'Folding Process (KMD, MBO)';
+  if(/card/.test(v))return 'Card Process';
+  if(/laminat/.test(v))return 'Lamination Process';
+  if(/set\s*page|sketchpad/.test(v))return 'Set page Sketchpad Process';
+  if(/emboss/.test(v))return 'Emboss Process';
+  if(/print/.test(v))return 'Print Process';
+  if(/die\s*cut|diecut/.test(v))return 'Diecut Process';
+  return '';
+}
+function larNgInspectionCount(date,processGroup){
+  return larInspections.filter(x=>x.date===date&&x.result==='NG'&&larProcessGroupForArea(x.process)===processGroup).length;
+}
+function larDailyRowsWithAdjustments(rows){
+  const groups=new Map();
+  rows.forEach(x=>{const key=x.date+'|'+x.processGroup;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(x);});
+  const result=[];
+  groups.forEach((items,key)=>{
+    items.sort((a,b)=>(a.id||'').localeCompare(b.id||''));
+    const [date,processGroup]=key.split('|');
+    let ngRemaining=larNgInspectionCount(date,processGroup);
+    items.forEach(x=>{
+      const deduction=Math.min(x.passedLot,ngRemaining);
+      ngRemaining-=deduction;
+      result.push({...x,ngDeduction:deduction,effectivePassedLot:Math.max(0,x.passedLot-deduction)});
+    });
+  });
+  return result;
+}
+function larDashboardDateFilter(date){
+  const from=document.getElementById('lar-filter-from')?.value||'';
+  const to=document.getElementById('lar-filter-to')?.value||'';
+  if(from||to)return (!from||date>=from)&&(!to||date<=to);
+  const {month,year}=larMonthYear();
+  return Number(date.slice(0,4))===year&&Number(date.slice(5,7))===month;
+}
+function larDashboardProcessFilter(){return document.getElementById('lar-filter-process')?.value||'';}
+function larSortRows(rows,field){
+  const mode=document.getElementById('lar-sort-mode')?.value||'date_desc';
+  const out=rows.slice();
+  out.sort((a,b)=>{
+    let c=0;
+    if(mode==='date_asc')c=a.date.localeCompare(b.date);
+    else if(mode==='process_asc')c=(a.processGroup||a.process||'').localeCompare(b.processGroup||b.process||'','id',{sensitivity:'base'});
+    else if(mode==='process_desc')c=(b.processGroup||b.process||'').localeCompare(a.processGroup||a.process||'','id',{sensitivity:'base'});
+    else c=b.date.localeCompare(a.date);
+    if(c===0)c=(a.processGroup||a.process||'').localeCompare(b.processGroup||b.process||'','id',{sensitivity:'base'});
+    if(c===0)c=(a.id||'').localeCompare(b.id||'');
+    return c;
+  });
+  return out;
+}
+function larFilteredRecords(){
+  const group=larDashboardProcessFilter();
+  const rows=larInspections.filter(x=>x.date&&larDashboardDateFilter(x.date)&&(!group||larProcessGroupForArea(x.process)===group));
+  return larSortRows(rows,'process');
+}
+function larFilteredDailyProcesses(){
+  const group=larDashboardProcessFilter();
+  const rows=larDailyProcesses.filter(x=>x.date&&larDashboardDateFilter(x.date)&&(!group||x.processGroup===group));
+  return larSortRows(rows,'process');
+}
+function setLARInputMode(mode){
+  const daily=mode==='daily';
+  document.getElementById('larDailyFormPanel').classList.toggle('hidden',!daily);
+  document.getElementById('larInspectionFormPanel').classList.toggle('hidden',daily);
+  document.getElementById('larShowDailyBtn').classList.toggle('active',daily);
+  document.getElementById('larShowDailyBtn').classList.toggle('ghost',!daily);
+  document.getElementById('larShowInspectionBtn').classList.toggle('active',!daily);
+  document.getElementById('larShowInspectionBtn').classList.toggle('ghost',daily);
+}
+function buildLARFormOptions(){
+  document.getElementById('larProcessNames').innerHTML=LAR_PROCESS_NAMES.map(x=>`<option value="${esc(x)}"></option>`).join('');
+  document.getElementById('lar-daily-group').innerHTML='<option value="">- Pilih kelompok proses -</option>'+LAR_GROUPS.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  document.getElementById('larPicOptions').innerHTML=uniqSort(master.qc||[]).map(x=>`<option value="${esc(x)}"></option>`).join('');
+  const month=document.getElementById('lar-filter-month');
+  month.innerHTML=LAR_MONTHS.map((x,i)=>`<option value="${i+1}">${x}</option>`).join('');
+  month.value=String(new Date().getMonth()+1);
+  document.getElementById('lar-filter-process').innerHTML='<option value="">Semua Process</option>'+LAR_GROUPS.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  document.getElementById('lar-sort-mode').value='date_desc';
+  renderLARDefectChoices();
+  document.getElementById('larDefectFields').addEventListener('change',ev=>{
+    const check=ev.target.closest('[data-lar-defect-choice]');
+    if(check){
+      const qty=document.querySelector(`[data-lar-defect-qty="${check.dataset.larDefectChoice}"]`);
+      if(qty){qty.classList.toggle('hidden',!check.checked);if(check.checked)qty.focus();else qty.value=0;}
+      updateLARPreview();
+    }
+  });
+  document.getElementById('larDefectFields').addEventListener('input',ev=>{if(ev.target.matches('[data-lar-defect-qty]'))updateLARPreview();});
+  document.getElementById('lar-samplesize').addEventListener('input',updateLARPreview);
+  ['lar-daily-inspected','lar-daily-passed','lar-daily-date'].forEach(id=>document.getElementById(id).addEventListener('input',updateLARDailyPreview));
+  document.getElementById('lar-daily-group').addEventListener('change',updateLARDailyPreview);
+  document.getElementById('larShowDailyBtn').addEventListener('click',()=>setLARInputMode('daily'));
+  document.getElementById('larShowInspectionBtn').addEventListener('click',()=>setLARInputMode('inspection'));
+}
+function renderLARDefectChoices(defects={}){
+  const root=document.getElementById('larDefectFields');
+  root.innerHTML=LAR_DEFECTS.map(d=>{
+    const value=Math.max(0,Math.floor(Number(defects[d.key])||0));
+    const checked=value>0;
+    return `<label class="lar-defect-choice"><input type="checkbox" data-lar-defect-choice="${d.key}" ${checked?'checked':''}><span>${esc(d.label)}</span><input type="number" min="0" step="1" value="${value}" data-lar-defect-qty="${d.key}" aria-label="Jumlah ${esc(d.label)}" class="${checked?'':'hidden'}"></label>`;
+  }).join('');
+}
+function larGetDefects(){
+  const o={};
+  LAR_DEFECTS.forEach(d=>{
+    const checked=document.querySelector(`[data-lar-defect-choice="${d.key}"]`);
+    const qty=document.querySelector(`[data-lar-defect-qty="${d.key}"]`);
+    o[d.key]=checked&&checked.checked?Math.max(0,Math.floor(Number(qty&&qty.value)||0)):0;
+  });
+  return o;
+}
+function larSumDefects(defects){return LAR_DEFECTS.reduce((a,d)=>a+(Number(defects[d.key])||0),0);}
+function updateLARPreview(){
+  const ng=larSumDefects(larGetDefects());
+  const sample=Math.max(0,Number(document.getElementById('lar-samplesize').value)||0);
+  const rate=sample>0?ng/sample:0; const result=rate>0.035?'NG':'OK';
+  document.getElementById('larPreviewNg').textContent=String(ng);
+  document.getElementById('larPreviewRate').textContent=(rate*100).toFixed(2)+'%';
+  document.getElementById('larPreviewResult').textContent=result;
+  const card=document.getElementById('larPreviewResultCard');
+  card.classList.toggle('red',result==='NG'); card.classList.toggle('green',result==='OK');
+}
+function updateLARDailyPreview(){
+  const inspected=Math.max(0,Math.floor(Number(document.getElementById('lar-daily-inspected').value)||0));
+  const passedInput=Math.max(0,Math.floor(Number(document.getElementById('lar-daily-passed').value)||0));
+  const date=document.getElementById('lar-daily-date').value;
+  const group=document.getElementById('lar-daily-group').value;
+  const ngCount=date&&group?larNgInspectionCount(date,group):0;
+  const deduction=Math.min(passedInput,ngCount);
+  const passed=Math.max(0,passedInput-deduction);
+  document.getElementById('larDailyPreviewInspected').textContent=inspected.toLocaleString('id-ID');
+  document.getElementById('larDailyPreviewPassed').textContent=passed.toLocaleString('id-ID');
+  document.getElementById('larDailyPreviewPassedSub').textContent=`Input ${passedInput.toLocaleString('id-ID')} − ${deduction} NG Inspection`;
+  document.getElementById('larDailyPreviewRate').textContent=(inspected?passed/inspected*100:0).toFixed(2)+'%';
+}
+function resetLARForm(){
+  document.getElementById('larForm').reset();
+  document.getElementById('lar-id').value='';
+  document.getElementById('lar-date').value=fmt(new Date());
+  renderLARDefectChoices();
+  document.getElementById('larSaveBtn').textContent='Simpan Inspection List';
+  document.getElementById('larCancelBtn').style.display='none';
+  document.getElementById('larFormMsg').textContent='';
+  larEditingId=''; updateLARPreview();
+}
+function resetLARDailyForm(){
+  document.getElementById('larDailyForm').reset();
+  document.getElementById('lar-daily-id').value='';
+  document.getElementById('lar-daily-date').value=fmt(new Date());
+  document.getElementById('larDailySaveBtn').textContent='Simpan Daily Process';
+  document.getElementById('larDailyCancelBtn').style.display='none';
+  document.getElementById('larDailyFormMsg').textContent='';
+  larDailyEditingId='';updateLARDailyPreview();
+}
+function renderLAR(){
+  const recs=larFilteredRecords(), dailyRaw=larFilteredDailyProcesses();
+  const dailyRecs=larDailyRowsWithAdjustments(dailyRaw);
+  const inspected=dailyRecs.reduce((a,x)=>a+x.inspectedLot,0);
+  const passed=dailyRecs.reduce((a,x)=>a+x.effectivePassedLot,0);
+  const ngDeduction=dailyRecs.reduce((a,x)=>a+x.ngDeduction,0);
+  const rate=inspected?passed/inspected:0;
+  document.getElementById('larKpiGrid').innerHTML=`
+    <div class="kpi blue"><div class="kpi-label">INSPECTED LOT</div><div class="kpi-value">${inspected.toLocaleString('id-ID')}</div><div class="kpi-sub">Input Daily Process</div></div>
+    <div class="kpi green"><div class="kpi-label">PASSED LOT AKTUAL</div><div class="kpi-value">${passed.toLocaleString('id-ID')}</div><div class="kpi-sub">Setelah dikurangi ${ngDeduction} NG Inspection</div></div>
+    <div class="kpi purple"><div class="kpi-label">DAILY LAR</div><div class="kpi-value">${(rate*100).toFixed(2)}%</div><div class="kpi-sub">Passed Lot aktual ÷ Inspected Lot</div></div>
+    <div class="kpi amber"><div class="kpi-label">NG LOT TOTAL</div><div class="kpi-value">${Math.max(0,inspected-passed).toLocaleString('id-ID')}</div><div class="kpi-sub">Termasuk NG dari Inspection List</div></div>`;
+  const selectedGroup=larDashboardProcessFilter();
+  const groupsToShow=selectedGroup?[selectedGroup]:LAR_GROUPS;
+  const rows=groupsToShow.map((g,i)=>{
+    const arr=dailyRecs.filter(x=>x.processGroup===g);
+    const ins=arr.reduce((a,x)=>a+x.inspectedLot,0), inputPass=arr.reduce((a,x)=>a+x.passedLot,0);
+    const deduction=arr.reduce((a,x)=>a+x.ngDeduction,0), pas=arr.reduce((a,x)=>a+x.effectivePassedLot,0);
+    return `<tr><td>${i+1}</td><td style="font-weight:800;">${esc(g)}</td><td class="mono" style="text-align:right;">${ins.toLocaleString('id-ID')}</td><td class="mono" style="text-align:right;">${inputPass.toLocaleString('id-ID')}</td><td class="mono" style="text-align:right;">${deduction.toLocaleString('id-ID')}</td><td class="mono" style="text-align:right;">${pas.toLocaleString('id-ID')}</td><td class="mono" style="text-align:right;">${ins?(pas/ins*100).toFixed(2)+'%':'-'}</td></tr>`;
+  }).join('');
+  document.getElementById('larDailyTable').innerHTML=`<thead><tr><th>No.</th><th>Process Group</th><th>Inspected Lot</th><th>Passed Lot Input</th><th>NG Inspection</th><th>Passed Lot Aktual</th><th>LAR</th></tr></thead><tbody>${rows}<tr style="background:var(--blue-soft);font-weight:900;"><td colspan="2">TOTAL</td><td class="mono" style="text-align:right;">${inspected.toLocaleString('id-ID')}</td><td class="mono" style="text-align:right;">${dailyRecs.reduce((a,x)=>a+x.passedLot,0).toLocaleString('id-ID')}</td><td class="mono" style="text-align:right;">${ngDeduction.toLocaleString('id-ID')}</td><td class="mono" style="text-align:right;">${passed.toLocaleString('id-ID')}</td><td class="mono" style="text-align:right;">${(rate*100).toFixed(2)}%</td></tr></tbody>`;
+
+  document.getElementById('larDailyRecordCount').textContent=`${dailyRecs.length} record`;
+  if(!dailyRecs.length){document.getElementById('larDailyProcessTable').innerHTML='<tbody><tr><td class="empty">Belum ada Daily Process pada filter ini.</td></tr></tbody>';}
+  else{
+    const dailyRows=dailyRecs.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.processGroup)}</td><td class="mono" style="text-align:right;">${x.inspectedLot.toLocaleString('id-ID')}</td><td class="mono" style="text-align:right;">${x.passedLot.toLocaleString('id-ID')}</td><td class="mono" style="text-align:right;">${x.ngDeduction.toLocaleString('id-ID')}</td><td class="mono" style="text-align:right;font-weight:800;">${x.effectivePassedLot.toLocaleString('id-ID')}</td><td class="mono" style="text-align:right;">${x.inspectedLot?(x.effectivePassedLot/x.inspectedLot*100).toFixed(2)+'%':'-'}</td><td><button type="button" class="btn ghost small" data-lar-daily-edit="${esc(x.id)}">Edit</button> <button type="button" class="btn danger small" data-lar-daily-delete="${esc(x.id)}">Hapus</button></td></tr>`).join('');
+    document.getElementById('larDailyProcessTable').innerHTML=`<thead><tr><th>Tanggal</th><th>Process Group</th><th>Inspected Lot</th><th>Passed Lot Input</th><th>NG Inspection</th><th>Passed Lot Aktual</th><th>Daily LAR</th><th>Aksi</th></tr></thead><tbody>${dailyRows}</tbody>`;
+  }
+
+  document.getElementById('larRecordCount').textContent=`${recs.length} record`;
+  if(!recs.length){document.getElementById('larInspectionTable').innerHTML='<tbody><tr><td class="empty">Belum ada Inspection List pada filter ini.</td></tr></tbody>';}
+  else{
+    const listRows=recs.map(x=>`<tr>
+      <td>${esc(x.date)}</td><td>${esc(x.process)}</td><td>${esc(x.part)}</td><td>${esc(x.datecode||'-')}</td><td>${esc(x.pallet||'-')}</td><td>${esc(x.shift||'-')}</td>
+      <td class="mono" style="text-align:right;">${x.lotSize.toLocaleString('id-ID')}</td><td class="mono" style="text-align:right;">${x.sampleSize.toLocaleString('id-ID')}</td>
+      <td class="mono" style="text-align:right;">${x.ngQty}</td><td class="mono" style="text-align:right;">${(x.ngRate*100).toFixed(2)}%</td>
+      <td><span class="lar-status ${x.result==='OK'?'ok':'ng'}">${esc(x.result)}</span></td><td>${esc(x.pic)}</td>
+      <td><button type="button" class="btn ghost small" data-lar-edit="${esc(x.id)}">Edit</button> <button type="button" class="btn danger small" data-lar-delete="${esc(x.id)}">Hapus</button></td>
+    </tr>`).join('');
+    document.getElementById('larInspectionTable').innerHTML=`<thead><tr><th>Tanggal</th><th>Process / Area</th><th>Part Description</th><th>Datecode</th><th>P/N Pallet</th><th>Shift</th><th>Lot Size</th><th>Sample Size</th><th>NG Qty</th><th>NG Rate</th><th>Result</th><th>PIC QC</th><th>Aksi</th></tr></thead><tbody>${listRows}</tbody>`;
+  }
+  updateLARDailyPreview();
+}
+function editLARRecord(id){
+  const x=larInspections.find(r=>r.id===id); if(!x)return;
+  document.getElementById('lar-id').value=x.id; document.getElementById('lar-date').value=x.date;
+  document.getElementById('lar-process').value=x.process; document.getElementById('lar-part').value=x.part;
+  document.getElementById('lar-datecode').value=x.datecode; document.getElementById('lar-pallet').value=x.pallet;
+  document.getElementById('lar-shift').value=x.shift; document.getElementById('lar-lotsize').value=x.lotSize;
+  document.getElementById('lar-samplesize').value=x.sampleSize; document.getElementById('lar-pic').value=x.pic;
+  renderLARDefectChoices(x.defects||{});
+  larEditingId=id; document.getElementById('larSaveBtn').textContent='Simpan Perubahan';
+  document.getElementById('larCancelBtn').style.display='inline-block'; document.getElementById('larFormMsg').textContent='Mode edit';
+  setLARInputMode('inspection'); updateLARPreview(); document.getElementById('larForm').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function editLARDailyRecord(id){
+  const x=larDailyProcesses.find(r=>r.id===id);if(!x)return;
+  document.getElementById('lar-daily-id').value=x.id;document.getElementById('lar-daily-date').value=x.date;
+  document.getElementById('lar-daily-group').value=x.processGroup;document.getElementById('lar-daily-inspected').value=x.inspectedLot;
+  document.getElementById('lar-daily-passed').value=x.passedLot;
+  larDailyEditingId=id;document.getElementById('larDailySaveBtn').textContent='Simpan Perubahan';
+  document.getElementById('larDailyCancelBtn').style.display='inline-block';document.getElementById('larDailyFormMsg').textContent='Mode edit';
+  setLARInputMode('daily');updateLARDailyPreview();document.getElementById('larDailyForm').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function deleteLARRecord(id){
+  const x=larInspections.find(r=>r.id===id); if(!x)return;
+  if(!confirm(`Hapus Inspection List tanggal ${x.date} — ${x.process} — ${x.part}?`))return;
+  const {error}=await sb.from('qc_lar_inspections').delete().eq('id',id);
+  if(error){showToast('Gagal menghapus Inspection List: '+error.message);return;}
+  larInspections=larInspections.filter(r=>r.id!==id); renderLAR(); showToast('Inspection List berhasil dihapus.');
+}
+async function deleteLARDailyRecord(id){
+  const x=larDailyProcesses.find(r=>r.id===id);if(!x)return;
+  if(!confirm(`Hapus Daily Process ${x.date} — ${x.processGroup}?`))return;
+  const {error}=await sb.from('qc_lar_daily_processes').delete().eq('id',id);
+  if(error){showToast('Gagal menghapus Daily Process: '+error.message);return;}
+  larDailyProcesses=larDailyProcesses.filter(r=>r.id!==id);renderLAR();showToast('Daily Process berhasil dihapus.');
+}
+document.getElementById('larDailyForm').addEventListener('submit',async ev=>{
+  ev.preventDefault();if(!ensureConfigured())return;
+  const date=document.getElementById('lar-daily-date').value;
+  const processGroup=document.getElementById('lar-daily-group').value;
+  const inspectedLot=Math.floor(Number(document.getElementById('lar-daily-inspected').value)||0);
+  const passedLot=Math.floor(Number(document.getElementById('lar-daily-passed').value)||0);
+  if(!date||!processGroup||inspectedLot<0||passedLot<0||passedLot>inspectedLot){showToast('Periksa data: Passed Lot tidak boleh lebih besar dari Inspected Lot.');return;}
+  const id=larDailyEditingId||uid();
+  const row={id,process_date:date,process_group:processGroup,inspected_lot:inspectedLot,passed_lot:passedLot,updated_at:new Date().toISOString()};
+  const btn=document.getElementById('larDailySaveBtn');btn.disabled=true;
+  try{
+    const {error}=await sb.from('qc_lar_daily_processes').upsert(row,{onConflict:'id'});if(error)throw error;
+    const ent=larDailyRowToEntry(row),ix=larDailyProcesses.findIndex(x=>x.id===id);
+    if(ix>=0)larDailyProcesses[ix]=ent;else larDailyProcesses.push(ent);
+    resetLARDailyForm();renderLAR();showToast('Daily Process berhasil disimpan. Rekap LAR diperbarui.');
+  }catch(err){console.error(err);showToast('Gagal menyimpan Daily Process: '+err.message+' — pastikan SQL update sudah dijalankan.');}
+  finally{btn.disabled=false;}
+});
+document.getElementById('larForm').addEventListener('submit',async ev=>{
+  ev.preventDefault(); if(!ensureConfigured())return;
+  const date=document.getElementById('lar-date').value;
+  const process=document.getElementById('lar-process').value.trim();
+  const part=document.getElementById('lar-part').value.trim();
+  const lotSize=Math.floor(Number(document.getElementById('lar-lotsize').value)||0);
+  const sampleSize=Math.floor(Number(document.getElementById('lar-samplesize').value)||0);
+  const pic=document.getElementById('lar-pic').value.trim();
+  if(!date||!process||!part||!pic||sampleSize<1||lotSize<0){showToast('Lengkapi semua data wajib dengan benar.');return;}
+  if(lotSize>0 && sampleSize>lotSize){showToast('Sample Size tidak boleh lebih besar dari Lot Size.');return;}
+  const defects=larGetDefects(), ngQty=larSumDefects(defects), ngRate=ngQty/sampleSize, result=ngRate>0.035?'NG':'OK';
+  const id=larEditingId||uid();
+  const row={id,inspection_date:date,month:Number(date.slice(5,7)),week:larWeekInMonth(date),process,lar_group:null,
+    part_description:part,datecode:document.getElementById('lar-datecode').value.trim()||null,
+    pallet_number:document.getElementById('lar-pallet').value.trim()||null,shift:document.getElementById('lar-shift').value||null,
+    lot_size:lotSize,sample_size:sampleSize,ng_qty:ngQty,ng_rate:ngRate,inspect_result:result,pic_qc:pic,defects,
+    updated_at:new Date().toISOString()};
+  const btn=document.getElementById('larSaveBtn'); btn.disabled=true;
+  try{
+    const {error}=await sb.from('qc_lar_inspections').upsert(row,{onConflict:'id'});
+    if(error)throw error;
+    const ent=larRowToEntry(row); const ix=larInspections.findIndex(x=>x.id===id);
+    if(ix>=0)larInspections[ix]=ent;else larInspections.push(ent);
+    const mappedGroup=larProcessGroupForArea(process);
+    resetLARForm(); renderLAR();
+    showToast(result==='NG'&&!mappedGroup?'Inspection tersimpan sebagai NG, tetapi Process / Area belum dikenali untuk pengurangan Daily Process.':'Inspection List tersimpan. Jika NG, Passed Lot Daily Process sudah disesuaikan.');
+  }catch(err){console.error(err);showToast('Gagal menyimpan Inspection List: '+err.message+' — pastikan SQL update sudah dijalankan.');}
+  finally{btn.disabled=false;}
+});
+document.getElementById('larDailyCancelBtn').addEventListener('click',resetLARDailyForm);
+document.getElementById('larCancelBtn').addEventListener('click',resetLARForm);
+document.getElementById('larRefreshBtn').addEventListener('click',renderLAR);
+['lar-filter-month','lar-filter-year','lar-filter-from','lar-filter-to','lar-filter-process','lar-sort-mode'].forEach(id=>document.getElementById(id).addEventListener('change',renderLAR));
+document.getElementById('larClearFiltersBtn').addEventListener('click',()=>{
+  document.getElementById('lar-filter-from').value='';document.getElementById('lar-filter-to').value='';
+  document.getElementById('lar-filter-process').value='';document.getElementById('lar-sort-mode').value='date_desc';
+  document.getElementById('lar-filter-month').value=String(new Date().getMonth()+1);document.getElementById('lar-filter-year').value=String(new Date().getFullYear());
+  renderLAR();
+});
+document.getElementById('larDailyProcessTable').addEventListener('click',ev=>{
+  const edit=ev.target.closest('[data-lar-daily-edit]'),del=ev.target.closest('[data-lar-daily-delete]');
+  if(edit)editLARDailyRecord(edit.dataset.larDailyEdit);if(del)deleteLARDailyRecord(del.dataset.larDailyDelete);
+});
+document.getElementById('larInspectionTable').addEventListener('click',ev=>{
+  const edit=ev.target.closest('[data-lar-edit]'); const del=ev.target.closest('[data-lar-delete]');
+  if(edit)editLARRecord(edit.dataset.larEdit); if(del)deleteLARRecord(del.dataset.larDelete);
+});
+
+async function exportLARExcel(){
+  if(typeof ExcelJS==='undefined'){showToast('Library ExcelJS belum termuat. Periksa koneksi internet.');return;}
+  const year=Math.floor(Number(document.getElementById('lar-filter-year').value)||new Date().getFullYear());
+  if(year<2000||year>2100){showToast('Tahun ekspor tidak valid.');return;}
+  const btn=document.getElementById('larExportBtn'),oldText=btn.textContent;btn.disabled=true;
+  const wb=new ExcelJS.Workbook();wb.creator='Paper QC Panel';wb.created=new Date();wb.subject='Paper Shop Daily LAR and Inspection List';
+  const headerFill='FF3BA7C9',lightFill='FFE3F1FB',borderColor='FFD8E3EA';
+  const thinBorder={top:{style:'thin',color:{argb:borderColor}},left:{style:'thin',color:{argb:borderColor}},bottom:{style:'thin',color:{argb:borderColor}},right:{style:'thin',color:{argb:borderColor}}};
+  const groups=[
+    {name:'Polar Process',inspectRow:3,passedRow:4},{name:'Print Process',inspectRow:5,passedRow:6},
+    {name:'Diecut Process',inspectRow:7,passedRow:8},{name:'Striping Process',inspectRow:9,passedRow:10},
+    {name:'Folder Glue Process',inspectRow:11,passedRow:12},{name:'Folding Process (KMD, MBO)',inspectRow:13,passedRow:14},
+    {name:'Card Process',inspectRow:15,passedRow:16},{name:'Lamination Process',inspectRow:17,passedRow:18},
+    {name:'Set page Sketchpad Process',inspectRow:19,passedRow:20},{name:'Emboss Process',inspectRow:21,passedRow:22}
+  ];
+  const headers=[
+    '检验日期\nDate','月\nMonth','周\nWeek','生产车间\nProcess','物料名称\nPart description','Datecode',
+    '物料编号\nP/N (PALET NUMBER)','班次\nShift','检验数量\nLot size','抽检数量\nSample size',
+    '不良数量\nNG qty','不良率\nNG rate','检验结果\nInspect Result','检验QC\nPIC QC',
+    'Color printing ','白点\nWhite Marks/Spots ','没啤穿\nrough cutting result','爆线\nScoreline (Broken Canal)',
+    '偏位\nOff register','压痕\nDent','缺胶或溢胶\noverglue&unglue','脏污、模糊\nDirty&  Smudging',
+    '裱卡走位\nUnregister lamination','Ripped','slanted folds ','Scratch','其它\nother'
+  ];
+  const colWidths=[14,8,8,22,28,15,21,10,13,13,11,12,14,16,15,17,20,22,16,12,19,20,22,12,15,12,14];
+  const inYear=larInspections.filter(x=>x.date&&Number(x.date.slice(0,4))===year);
+  const dailyInYear=larDailyProcesses.filter(x=>x.date&&Number(x.date.slice(0,4))===year);
+  try{
+    for(let mi=0;mi<12;mi++){
+      const month=mi+1,days=new Date(year,month,0).getDate();
+      const monthData=inYear.filter(x=>Number(x.date.slice(5,7))===month);
+      const dailyMonthData=dailyInYear.filter(x=>Number(x.date.slice(5,7))===month);
+      const monthName=LAR_MONTHS[mi];
+      const ws=wb.addWorksheet(monthName,{views:[{state:'frozen',xSplit:3,ySplit:2}]});
+      ws.getColumn(1).width=14;ws.getColumn(2).width=34;ws.getColumn(3).width=17;
+      for(let c=4;c<=34;c++)ws.getColumn(c).width=6.5;
+      ws.mergeCells('A3:A22');ws.getCell('A3').value='Fill in by QC';ws.getCell('A3').alignment={vertical:'middle',horizontal:'center',textRotation:90,wrapText:true};
+      ws.getCell('C1').value=`${monthName}, ${year}`;ws.getCell('M1').value='Paper Shop Daily LAR';
+      ws.getCell('C2').value='Date';
+      for(let d=1;d<=31;d++){ws.getCell(2,3+d).value=d<=days?d:null;ws.getCell(2,3+d).alignment={horizontal:'center',vertical:'middle'};}
+      groups.forEach(g=>{
+        ws.mergeCells(g.inspectRow,2,g.passedRow,2);ws.getCell(g.inspectRow,2).value=g.name;
+        ws.getCell(g.inspectRow,3).value='Inspected\nLot';ws.getCell(g.passedRow,3).value='Passed\nLot';
+        for(let d=1;d<=days;d++){
+          const dayStr=String(d).padStart(2,'0'),dateKey=`${year}-${String(month).padStart(2,'0')}-${dayStr}`;
+          const dayRows=dailyMonthData.filter(x=>x.date===dateKey&&x.processGroup===g.name);
+          const inspected=dayRows.reduce((a,x)=>a+x.inspectedLot,0),passedInput=dayRows.reduce((a,x)=>a+x.passedLot,0);
+          const ngInspection=larNgInspectionCount(dateKey,g.name);
+          const passed=Math.max(0,passedInput-ngInspection);
+          ws.getCell(g.inspectRow,3+d).value=inspected;ws.getCell(g.passedRow,3+d).value=passed;
+        }
+      });
+      ws.getCell('B23').value='Total Lot';ws.getCell('C23').value='Total inspected';
+      ws.getCell('C24').value='Total Passed';ws.getCell('C25').value='LAR';
+      for(let d=1;d<=31;d++){
+        const col=d+3,letter=ws.getColumn(col).letter;
+        const inspected=groups.reduce((a,g)=>a+Number(ws.getCell(g.inspectRow,col).value||0),0);
+        const passed=groups.reduce((a,g)=>a+Number(ws.getCell(g.passedRow,col).value||0),0);
+        ws.getCell(23,col).value={formula:`SUM(${groups.map(g=>letter+g.inspectRow).join(',')})`,result:inspected};
+        ws.getCell(24,col).value={formula:`SUM(${groups.map(g=>letter+g.passedRow).join(',')})`,result:passed};
+        ws.getCell(25,col).value={formula:`IFERROR(${letter}24/${letter}23,0)`,result:inspected?passed/inspected:0};
+        ws.getCell(25,col).numFmt='0.00%';
+      }
+      ws.getRow(1).height=24;ws.getRow(2).height=24;
+      for(let r=3;r<=25;r++)ws.getRow(r).height=25;
+      ws.getRow(3).height=30;ws.getRow(23).height=24;ws.getRow(24).height=24;ws.getRow(25).height=24;
+      for(let r=1;r<=25;r++)for(let c=1;c<=34;c++){
+        const cell=ws.getCell(r,c);cell.border=thinBorder;cell.alignment={...(cell.alignment||{}),vertical:'middle',wrapText:true};
+        if(r===2){cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:headerFill}};cell.font={bold:true,color:{argb:'FFFFFFFF'}};cell.alignment={horizontal:'center',vertical:'middle',wrapText:true};}
+        if(r===23||r===24||r===25){cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:lightFill}};cell.font={bold:true};}
+      }
+      ws.getCell('A3').font={bold:true};ws.getCell('C1').font={bold:true,size:12};ws.getCell('M1').font={bold:true,size:14,color:{argb:headerFill}};
+      for(const g of groups){ws.getCell(g.inspectRow,2).font={bold:true};ws.getCell(g.inspectRow,3).font={bold:true};ws.getCell(g.passedRow,3).font={bold:true};}
+      const wi=wb.addWorksheet(`Inspection list ${monthName}`,{views:[{state:'frozen',ySplit:1}]});
+      wi.columns=colWidths.map(w=>({width:w}));wi.addRow(headers);
+      const monthRows=monthData.slice().sort((a,b)=>a.date.localeCompare(b.date)||(a.id||'').localeCompare(b.id||''));
+      monthRows.forEach(x=>{
+        const defects=LAR_DEFECTS.map(d=>Number(x.defects[d.key])||0);
+        const dateObj=new Date(`${x.date}T00:00:00`);
+        wi.addRow([dateObj,month,larWeekInMonth(x.date),x.process,x.part,x.datecode||null,x.pallet||null,x.shift||null,x.lotSize,x.sampleSize,x.ngQty,x.ngRate,x.result,x.pic,...defects.map(n=>n||null)]);
+      });
+      wi.getRow(1).height=48;wi.getRow(1).eachCell(cell=>{cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:headerFill}};cell.font={bold:true,color:{argb:'FFFFFFFF'},size:9};cell.alignment={horizontal:'center',vertical:'middle',wrapText:true};cell.border=thinBorder;});
+      for(let r=2;r<=wi.rowCount;r++){
+        const row=wi.getRow(r);row.height=20;row.eachCell(cell=>{cell.border=thinBorder;cell.alignment={vertical:'middle',wrapText:true};});
+        row.getCell(1).numFmt='dd/mm/yyyy';row.getCell(12).numFmt='0.00%';
+      }
+      wi.autoFilter={from:{row:1,column:1},to:{row:Math.max(1,wi.rowCount),column:27}};
+    }
+    btn.textContent='Menyusun file Excel...';
+    const buf=await wb.xlsx.writeBuffer();const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`3. Paper Shop LAR ${year} - Export Panel QC.xlsx`;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);showToast(`Export LAR ${year} berhasil. Passed Lot sudah dikurangi NG Inspection yang sesuai tanggal dan process. ${dailyInYear.length} Daily Process dan ${inYear.length} Inspection List records disertakan.`);
+  }catch(err){console.error(err);showToast('Gagal export LAR: '+err.message);}
+  finally{btn.disabled=false;btn.textContent=oldText;}
+}
+document.getElementById('larExportBtn').addEventListener('click',exportLARExcel);
+
 /* MONITORING PILOT */
 const P$ = id=>document.getElementById(id);
 const PROC = ['Printing','Lamination','Diecut','Folding/Gluing'];
@@ -3430,6 +4082,11 @@ function renderAll(){
 async function init(){
   await loadAll();
   document.getElementById('loadingMsg').classList.add('hidden');
+  buildLARFormOptions();
+  document.getElementById('lar-date').value = fmt(new Date());
+  document.getElementById('lar-daily-date').value = fmt(new Date());
+  document.getElementById('lar-filter-year').value = String(new Date().getFullYear());
+  setLARInputMode('daily'); updateLARDailyPreview(); updateLARPreview(); renderLAR();
   refreshFormSelects(); renderMasterLists(); renderTodayList();
   refreshRingkasanProgramOptions();
   renderAll(); renderGallery();
@@ -3493,13 +4150,19 @@ bootAuth();
   }
   resize();
 
-  const VARIANTS = [
-    { base:'#fbf4ea', fin:'rgba(255,238,222,.72)', patches:['#f2552c','#f2552c','#f68a3c'], head:'#e8381c' },   // kohaku
-    { base:'#f58a2c', fin:'rgba(255,198,134,.72)', patches:['#fff3e2','#e23a1c','#fff3e2'], head:null },       // oranye
-    { base:'#fbf4ea', fin:'rgba(250,238,224,.72)', patches:['#f2552c','#222f48','#f2552c'], head:null },       // sanke
-    { base:'#f4be45', fin:'rgba(252,228,154,.72)', patches:['#fbe3a0','#f0952c','#fbe3a0'], head:null },       // emas
-    { base:'#26324a', fin:'rgba(130,145,172,.7)', patches:['#f2552c','#fbf4ea','#f2552c'], head:null },      // showa
-    { base:'#e9eef2', fin:'rgba(242,247,250,.78)', patches:['#ffffff','#f6a34a','#ffffff'], head:null }        // platinum
+  const SPECIES = [
+    { name:'Koi Kohaku', base:'#fbf4ea', fin:'rgba(255,238,222,.78)', patches:['#f2552c','#f2552c','#f68a3c'], head:'#e8381c', profile:[.60,.86,.98,1,.96,.86,.72,.58,.46,.36,.28,.22], tailScale:1.0, width:1.0, speed:1.0 },
+    { name:'Koi Sanke', base:'#fbf4ea', fin:'rgba(250,238,224,.78)', patches:['#f2552c','#222f48','#f2552c'], profile:[.60,.86,.98,1,.96,.86,.72,.58,.46,.36,.28,.22], tailScale:1.0, width:1.0, speed:.98 },
+    { name:'Koi Showa', base:'#26324a', fin:'rgba(130,145,172,.78)', patches:['#f2552c','#fbf4ea','#f2552c'], profile:[.60,.86,.98,1,.96,.86,.72,.58,.46,.36,.28,.22], tailScale:1.0, width:1.0, speed:.95 },
+    { name:'Koi Platinum', base:'#e9eef2', fin:'rgba(242,247,250,.82)', patches:['#ffffff','#f6a34a','#ffffff'], profile:[.60,.86,.98,1,.96,.86,.72,.58,.46,.36,.28,.22], tailScale:1.0, width:1.02, speed:.98 },
+    { name:'Mas Koki', base:'#f58a2c', fin:'rgba(255,198,134,.82)', patches:['#fff3e2','#e23a1c','#fff3e2'], profile:[.72,.96,1.08,1.14,1.08,.94,.78,.62,.48,.36,.27,.20], tailScale:1.55, width:1.2, speed:.82 },
+    { name:'Guppy', base:'#2f8bd7', fin:'rgba(255,118,190,.82)', patches:['#ff74b7','#ffd45c','#eaf7ff'], profile:[.38,.57,.73,.78,.70,.58,.46,.36,.29,.23,.18,.13], tailScale:1.8, width:.72, speed:1.25 },
+    { name:'Cupang', base:'#3152a4', fin:'rgba(235,80,160,.86)', patches:['#3ad4d0','#ec5ca7','#f7cb55'], profile:[.42,.62,.78,.82,.75,.62,.50,.39,.30,.23,.17,.12], tailScale:1.85, width:.78, speed:.92 },
+    { name:'Manfish', base:'#e9e6d8', fin:'rgba(245,240,220,.82)', patches:['#222f48','#222f48','#f6a34a'], profile:[.38,.72,1.0,1.18,1.22,1.02,.76,.52,.35,.23,.15,.10], tailScale:1.05, width:1.18, speed:.78 },
+    { name:'Discus', base:'#dd754b', fin:'rgba(255,205,150,.82)', patches:['#f4d25c','#f5eee0','#b34237'], profile:[.82,1.04,1.18,1.22,1.16,.98,.76,.55,.39,.27,.19,.13], tailScale:.82, width:1.4, speed:.72 },
+    { name:'Neon Tetra', base:'#7c9bb5', fin:'rgba(220,240,255,.72)', patches:['#20d7e8','#f04a57','#234e9b'], profile:[.32,.48,.62,.66,.60,.50,.40,.31,.24,.18,.14,.10], tailScale:1.0, width:.58, speed:1.45 },
+    { name:'Molly', base:'#171d29', fin:'rgba(80,95,115,.78)', patches:['#f3f4f6','#6c8297','#f3f4f6'], profile:[.48,.72,.88,.92,.85,.72,.58,.46,.35,.26,.19,.13], tailScale:1.15, width:.9, speed:1.0 },
+    { name:'Platy', base:'#efa52e', fin:'rgba(255,218,135,.82)', patches:['#ef543d','#fff1d1','#ef543d'], profile:[.52,.78,.94,.98,.90,.75,.58,.44,.32,.23,.16,.11], tailScale:1.1, width:.94, speed:1.05 }
   ];
   const PROFILE = [.60,.86,.98,1,.96,.86,.72,.58,.46,.36,.28,.22];
   const N = PROFILE.length;
@@ -3516,11 +4179,12 @@ bootAuth();
     const small = W < 700;
     const baby = Math.random() < .22;
     const s = (small ? .7 : 1) * (baby ? rnd(.55,.7) : rnd(.85,1.25));
+    const species = pick(SPECIES);
     const f = {
-      id: ++fid, s, L: 9*s, maxW: 12.5*s,
+      id: ++fid, s, L: 9*s*(species.length||1), maxW: 12.5*s*(species.width||1),
       x: rnd(0,W), y: rnd(0,H), ang: rnd(0,TAU), speed: 0,
-      base: rnd(42,66) * (small ? .8 : 1), wave: rnd(0,6), startle: 0, sx: 0, sy: 0,
-      v: VARIANTS[i % VARIANTS.length], seg: [], patches: [], geo: null
+      base: rnd(42,66) * (small ? .8 : 1) * (species.speed||1), wave: rnd(0,6), startle: 0, sx: 0, sy: 0,
+      v: species, species, profile: species.profile || PROFILE, seg: [], patches: [], geo: null
     };
     for(let k=0;k<N;k++) f.seg.push({ x: f.x - Math.cos(f.ang)*f.L*k, y: f.y - Math.sin(f.ang)*f.L*k });
     const cnt = 3 + Math.floor(rnd(0,3));
@@ -3719,11 +4383,11 @@ bootAuth();
     }
     const Lp = [], Rp = [];
     for(let k=0;k<N;k++){
-      const w = PROFILE[k]*f.maxW;
+      const w = f.profile[k]*f.maxW;
       Lp.push({ x:P[k].x + P[k].nx*w, y:P[k].y + P[k].ny*w });
       Rp.push({ x:P[k].x - P[k].nx*w, y:P[k].y - P[k].ny*w });
     }
-    const a0 = P[0].a, w0 = PROFILE[0]*f.maxW;
+    const a0 = P[0].a, w0 = f.profile[0]*f.maxW;
     const tip = { x:P[0].x + Math.cos(a0)*w0*1.05, y:P[0].y + Math.sin(a0)*w0*1.05 };
     const e = P[N-1], tailEnd = { x:e.x - Math.cos(e.a)*2*s, y:e.y - Math.sin(e.a)*2*s };
     const outline = [tip, ...Lp, tailEnd, ...Rp.slice().reverse()];
@@ -3745,7 +4409,7 @@ bootAuth();
   function drawFish(f){
     const s = f.s, { P, outline } = f.geo, v = f.v;
     // --- sirip ekor
-    const e = P[N-1], ta = e.a + Math.PI, Lt = 36*s;
+    const e = P[N-1], ta = e.a + Math.PI, Lt = 36*s*(f.species.tailScale||1);
     const sw = Math.sin(f.wave - N*.55 - .7) * Lt*.38;
     const dx = Math.cos(ta), dy = Math.sin(ta), nx = e.nx, ny = e.ny;
     const at = (d,l)=>({ x:e.x + dx*d + nx*l, y:e.y + dy*d + ny*l });
@@ -3760,7 +4424,7 @@ bootAuth();
     ctx.fillStyle = v.fin; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = .8; ctx.stroke();
     // --- sirip dada
     for(const sg of [1,-1]){
-      const p = P[2], bw = PROFILE[2]*f.maxW*.92;
+      const p = P[2], bw = f.profile[2]*f.maxW*.92;
       const bx = p.x + p.nx*sg*bw, by = p.y + p.ny*sg*bw;
       const fa = p.a + Math.PI - sg*(.7 + Math.sin(f.wave*.5 + sg)*.28), rx = 11*s;
       ctx.beginPath();
@@ -3773,8 +4437,8 @@ bootAuth();
     for(const pt of f.patches){                                   // bercak warna
       const i = Math.min(N-2, Math.floor(pt.u)), fr = pt.u - i;
       const A = P[i], B = P[i+1];
-      const cx = A.x + (B.x-A.x)*fr + A.nx*pt.off*PROFILE[i]*f.maxW;
-      const cy = A.y + (B.y-A.y)*fr + A.ny*pt.off*PROFILE[i]*f.maxW;
+      const cx = A.x + (B.x-A.x)*fr + A.nx*pt.off*f.profile[i]*f.maxW;
+      const cy = A.y + (B.y-A.y)*fr + A.ny*pt.off*f.profile[i]*f.maxW;
       ctx.beginPath(); ctx.ellipse(cx, cy, pt.rx, pt.ry, A.a, 0, TAU); ctx.fillStyle = pt.col; ctx.fill();
     }
     ctx.beginPath(); ctx.moveTo(P[1].x, P[1].y);                  // kilau di punggung
@@ -3786,7 +4450,7 @@ bootAuth();
     // --- mata
     const h = { x:(P[0].x+P[1].x)/2, y:(P[0].y+P[1].y)/2, nx:P[0].nx, ny:P[0].ny };
     for(const sg of [1,-1]){
-      ctx.beginPath(); ctx.arc(h.x + h.nx*sg*PROFILE[0]*f.maxW*.78, h.y + h.ny*sg*PROFILE[0]*f.maxW*.78, 2*s, 0, TAU);
+      ctx.beginPath(); ctx.arc(h.x + h.nx*sg*f.profile[0]*f.maxW*.78, h.y + h.ny*sg*f.profile[0]*f.maxW*.78, 2*s, 0, TAU);
       ctx.fillStyle = '#18263a'; ctx.fill();
     }
   }
@@ -3828,7 +4492,7 @@ bootAuth();
   }
 
   /* ---------- interaksi ---------- */
-  const isUI = t => !!(t && t.closest && t.closest('button,a,input,select,textarea,label,summary,.sb-btn,.btn,.login-card,.lightbox'));
+  const isUI = t => !!(t && t.closest && t.closest('button,a,input,select,textarea,label,summary,.sb-btn,.btn,.login-card,.lightbox,.fishing-overlay'));
   window.addEventListener('pointermove', e=>{
     if(e.pointerType === 'touch') return;
     mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true;
@@ -3875,5 +4539,78 @@ bootAuth();
   });
 })();
 </script>
+
+<!-- MENU MEMANCING -->
+<div id="fishingModal" class="fishing-overlay hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="fishingTitle">
+  <section class="fishing-card">
+    <div class="fishing-head"><h2 id="fishingTitle">🎣 Kolam Memancing</h2><button type="button" class="fishing-close" id="fishingClose" aria-label="Tutup">×</button></div>
+    <div class="fishing-scene" aria-hidden="true"><span class="fishing-sun"></span><i class="fishing-reed r1"></i><i class="fishing-reed r2"></i><i class="fishing-reed r3"></i><span class="fishing-scene-fish">🐠</span><span class="fishing-scene-fish f2">🐟</span><span class="fishing-line" id="fishingLine"></span><span class="fishing-float" id="fishingFloat"></span></div>
+    <div class="fishing-status" id="fishingStatus" aria-live="polite">Siapkan pancing. Tekan “Lempar Pancing” dan tunggu ikan menyambar umpan.</div>
+    <div class="fishing-actions"><button type="button" class="fishing-action" id="fishingCast">🎣 Lempar Pancing</button><button type="button" class="fishing-action reel hidden" id="fishingReel">⚡ TARIK SEKARANG!</button><button type="button" class="fishing-action secondary hidden" id="fishingAgain">Coba Lagi</button></div>
+    <div class="fishing-stats"><div class="fishing-stat"><small>Total Tangkapan</small><strong id="fishingTotal">0</strong></div><div class="fishing-stat"><small>Rekor Terbesar</small><strong id="fishingRecord">—</strong></div></div>
+    <div class="fishing-log"><h3>🐟 Hasil Pancing Terakhir</h3><div class="fishing-catches" id="fishingCatchList"><div class="fishing-catch"><span>Belum ada tangkapan</span><small>Mulai memancing!</small></div></div></div>
+    <p class="fishing-hint">Tips: Setelah pelampung bergerak dan muncul tanda ikan menyambar, tekan “TARIK SEKARANG!” sebelum waktunya habis. Setiap lemparan memiliki peluang mendapatkan jenis ikan dan ukuran yang berbeda.</p>
+  </section>
+</div>
+
+
+<script>
+/* ============ MINI GAME MEMANCING ============ */
+(function(){
+  const modal=document.getElementById('fishingModal');
+  const openBtn=document.getElementById('btnFishing');
+  if(!modal || !openBtn) return;
+  const $=id=>document.getElementById(id);
+  const status=$('fishingStatus'), cast=$('fishingCast'), reel=$('fishingReel'), again=$('fishingAgain');
+  const totalEl=$('fishingTotal'), recordEl=$('fishingRecord'), list=$('fishingCatchList');
+  const line=$('fishingLine'), float=$('fishingFloat');
+  const species=[
+    {name:'Ikan Koi',emoji:'🐟',min:18,max:48,weight:16,rarity:'Umum'},
+    {name:'Mas Koki',emoji:'🐠',min:8,max:22,weight:18,rarity:'Umum'},
+    {name:'Guppy',emoji:'🐟',min:2,max:6,weight:15,rarity:'Umum'},
+    {name:'Cupang',emoji:'🐠',min:4,max:9,weight:12,rarity:'Umum'},
+    {name:'Neon Tetra',emoji:'🐟',min:3,max:7,weight:14,rarity:'Umum'},
+    {name:'Manfish',emoji:'🐠',min:9,max:20,weight:9,rarity:'Langka'},
+    {name:'Discus',emoji:'🐠',min:10,max:21,weight:6,rarity:'Langka'},
+    {name:'Lele',emoji:'🐟',min:15,max:45,weight:5,rarity:'Langka'},
+    {name:'Nila',emoji:'🐟',min:16,max:38,weight:4,rarity:'Langka'},
+    {name:'Arwana',emoji:'🐉',min:35,max:85,weight:1,rarity:'Sangat Langka'}
+  ];
+  let state='idle', biteTimer=null, missTimer=null, biteAt=0, catches=[];
+  const key='paperQcFishingV1';
+  function load(){try{const d=JSON.parse(localStorage.getItem(key)||'{}');catches=Array.isArray(d.catches)?d.catches:[];}catch(e){catches=[];}}
+  function save(){try{localStorage.setItem(key,JSON.stringify({catches:catches.slice(0,50)}));}catch(e){}}
+  function weightedFish(){let n=Math.random()*species.reduce((s,x)=>s+x.weight,0);for(const f of species){n-=f.weight;if(n<=0)return f;}return species[0];}
+  function render(){
+    totalEl.textContent=String(catches.length);
+    const best=catches.reduce((a,b)=>!a||b.size>a.size?b:a,null);
+    recordEl.textContent=best?`${best.size} cm`:'—';
+    if(!catches.length){list.innerHTML='<div class="fishing-catch"><span>Belum ada tangkapan</span><small>Mulai memancing!</small></div>';return;}
+    list.innerHTML=catches.slice(0,8).map(c=>`<div class="fishing-catch"><span>${c.emoji} ${c.name} <small>· ${c.rarity}</small></span><small>${c.size} cm</small></div>`).join('');
+  }
+  function clearTimers(){clearTimeout(biteTimer);clearTimeout(missTimer);biteTimer=missTimer=null;}
+  function resetControls(){state='idle';cast.classList.remove('hidden');cast.disabled=false;cast.textContent='🎣 Lempar Pancing';reel.classList.add('hidden');again.classList.add('hidden');line.style.height='126px';float.style.top='119px';float.style.background='linear-gradient(#ff6c5e 0 48%,#fff 49%)';}
+  function open(){modal.classList.remove('hidden');modal.setAttribute('aria-hidden','false');load();render();status.textContent='Siapkan pancing. Tekan “Lempar Pancing” dan tunggu ikan menyambar umpan.';resetControls();}
+  function close(){clearTimers();modal.classList.add('hidden');modal.setAttribute('aria-hidden','true');resetControls();}
+  function castLine(){
+    clearTimers();state='waiting';cast.disabled=true;cast.textContent='⏳ Menunggu sambaran…';reel.classList.add('hidden');again.classList.add('hidden');
+    status.textContent='Umpan sudah dilempar. Perhatikan pelampung, ikan bisa menyambar kapan saja.';
+    biteTimer=setTimeout(()=>{
+      state='bite';biteAt=Date.now();status.textContent='🐟 IKAN MENYAMBAR! Tarik pancing sekarang!';cast.classList.add('hidden');reel.classList.remove('hidden');line.style.height='148px';float.style.top='141px';float.style.background='linear-gradient(#ff3e35 0 48%,#fff 49%)';
+      missTimer=setTimeout(()=>{if(state!=='bite')return;state='miss';reel.classList.add('hidden');again.classList.remove('hidden');status.textContent='Yah, ikan terlepas! Coba lempar pancing lagi.';},1450);
+    },2200+Math.random()*4800);
+  }
+  function catchFish(){
+    if(state!=='bite')return;clearTimers();state='caught';const f=weightedFish();const size=Math.round((f.min+Math.random()*(f.max-f.min))*10)/10;
+    const c={name:f.name,emoji:f.emoji,size,rarity:f.rarity,at:new Date().toISOString()};catches.unshift(c);catches=catches.slice(0,50);save();render();
+    status.textContent=`🎉 Berhasil! ${f.name} tertangkap dengan ukuran ${size} cm.`;reel.classList.add('hidden');again.classList.remove('hidden');line.style.height='126px';float.style.top='119px';
+  }
+  openBtn.addEventListener('click',open);$('fishingClose').addEventListener('click',close);cast.addEventListener('click',castLine);reel.addEventListener('click',catchFish);again.addEventListener('click',()=>{resetControls();status.textContent='Siap! Lempar kembali pancing Anda.';});
+  modal.addEventListener('click',e=>{if(e.target===modal)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.classList.contains('hidden'))close();});
+  load();render();
+})();
+</script>
+
 </body>
 </html>

@@ -635,17 +635,65 @@ td.reject-cell, tr.high-reject td.reject-cell{ color:var(--reject-color) !import
 .portal-logout:hover{ filter:brightness(.97); }
 .portal-koi{ position:fixed; right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:70; width:44px; height:44px; border-radius:50%; border:none; background:#fff; font-size:20px; cursor:pointer; box-shadow:0 6px 18px rgba(43,58,85,.2); }
 body.koi-off .portal-koi{ opacity:.45; }
+.portal-fishing{position:fixed;right:14px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:70;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(43,58,85,.2);}
+.portal-fishing:hover{transform:translateY(-2px);}
 @media(max-width:700px){
   .portal-grid{ grid-template-columns:1fr; }
   .portal-item{ flex-direction:row; text-align:left; padding:14px 16px; gap:14px; }
   .pi-icon{ width:52px; height:52px; font-size:26px; flex:0 0 52px; }
   .portal-box{ padding:26px 18px 20px; }
 }
+
+/* ===== Dashboard mini-game: kapal memancing ===== */
+.fishing-game{position:fixed;inset:0;z-index:1200;overflow:auto;padding:clamp(10px,2vw,24px);background:radial-gradient(ellipse at 50% 0%,#174f70 0%,#082d49 48%,#041c31 100%);color:#eefaff;display:flex;align-items:flex-start;justify-content:center}
+.fishing-game.hidden{display:none!important}
+.fishing-game-shell{width:min(1260px,100%);margin:auto}
+.fishing-game-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.fishing-game-title{display:flex;align-items:center;gap:12px}
+.fishing-game-mark{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#51d3d2,#267fae);font-size:26px;box-shadow:0 8px 22px #00162480}
+.fishing-game-title small{display:block;color:#91d9e7;font-weight:900;letter-spacing:.12em;font-size:10px}
+.fishing-game-title h1{font-size:clamp(19px,3vw,27px);margin:2px 0 0;color:#fff;font-weight:900}
+.fishing-back{border:1px solid #8ac5d34d;background:#ffffff14;color:#eafaff;border-radius:13px;padding:10px 15px;font:800 12px 'Nunito',sans-serif;cursor:pointer}
+.fishing-back:hover{background:#ffffff25}
+.fishing-layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:14px;align-items:stretch}
+.fishing-play{min-width:0;border:1px solid #8ac5d333;border-radius:22px;background:#092b44;padding:12px;box-shadow:0 20px 55px #00111f66}
+.fishing-canvas-wrap{position:relative;border-radius:16px;overflow:hidden;background:#08739a;min-height:300px}
+#fishingCanvas{display:block;width:100%;height:clamp(320px,58vh,620px);outline:none;touch-action:none}
+.fishing-game-hud{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;flex-wrap:wrap}
+.fishing-hud-pill{padding:7px 10px;border:1px solid #ffffff42;border-radius:999px;background:#052b43b8;color:#fff;font-size:11px;font-weight:900;backdrop-filter:blur(8px)}
+.fishing-game-status{display:flex;align-items:center;min-height:48px;margin:11px 2px 10px;padding:11px 13px;border-radius:13px;background:#0e3b57;color:#d8f6ff;font-size:13px;font-weight:800;border:1px solid #8ac5d326}
+.fishing-game-actions{display:flex;gap:9px;flex-wrap:wrap}
+.fishing-game-action{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(135deg,#26b9c5,#268cc2);color:white;font:900 13px 'Nunito',sans-serif;cursor:pointer;box-shadow:0 7px 16px #001a2b55}
+.fishing-game-action.secondary{background:#1d4962;color:#d7f3fc;box-shadow:none;border:1px solid #8ac5d333}
+.fishing-game-action:disabled{opacity:.5;cursor:not-allowed}
+.fishing-sidebar{display:flex;flex-direction:column;gap:12px}
+.fishing-side-card{background:#0b304b;border:1px solid #8ac5d333;border-radius:18px;padding:14px;box-shadow:0 14px 35px #00111f44}
+.fishing-side-card h3{font-size:13px;margin:0 0 10px;color:#dff8ff}
+.fishing-key-grid{display:grid;grid-template-columns:repeat(3,42px);gap:5px;justify-content:center;margin:10px auto}
+.fishing-key{height:38px;border-radius:9px;display:grid;place-items:center;background:#174d69;color:#dff8ff;font-weight:900;border:1px solid #8ac5d340;font-size:13px}
+.fishing-key.blank{visibility:hidden}
+.fishing-key-note{font-size:10px;line-height:1.5;color:#8db6c8;text-align:center}
+.fishing-mobile-pad{display:grid;grid-template-columns:repeat(3,42px);gap:5px;justify-content:center;margin-top:12px}
+.fishing-move{height:38px;border:0;border-radius:9px;background:#1e7189;color:white;font-size:17px;font-weight:900;touch-action:none;user-select:none}
+.fishing-move:active{background:#2eb8bc}
+.fishing-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fishing-stat{padding:10px;border-radius:12px;background:#12405c}
+.fishing-stat small{display:block;color:#8ab8ca;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+.fishing-stat strong{display:block;color:#fff;font-size:20px;font-weight:900;margin-top:3px}
+.fishing-catches{display:flex;flex-direction:column;gap:6px;max-height:215px;overflow:auto}
+.fishing-catch{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;border-radius:10px;background:#123d58;color:#e5f8ff;font-size:11px;font-weight:900}
+.fishing-catch small{color:#8ab8ca;font-size:10px}
+.fishing-side-foot{font-size:10px;line-height:1.5;color:#8ab8ca;margin:9px 0 0}
+@media(max-width:900px){.fishing-layout{grid-template-columns:1fr}.fishing-sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.fishing-sidebar .fishing-side-card:last-child{grid-column:1/-1}}
+@media(max-width:560px){.fishing-game{padding:9px}.fishing-play{padding:8px;border-radius:17px}.fishing-sidebar{grid-template-columns:1fr 1fr}.fishing-sidebar .fishing-side-card:last-child{grid-column:1/-1}#fishingCanvas{height:48vh;min-height:290px}.fishing-game-title{gap:8px}.fishing-game-mark{width:40px;height:40px}.fishing-back{padding:9px 11px}}
+
+
 </style>
 </head>
 <body>
 <canvas id="koi" aria-hidden="true"></canvas>
 <button type="button" class="portal-koi" id="btnKoi" title="Ikan koi &amp; teratai: hidup / mati">🐟</button>
+<button type="button" class="portal-fishing" id="btnFishing" title="Mainkan mini-game kapal memancing">🎣</button>
 
 <div id="checking" class="login-overlay">
   <div class="login-card"><div class="login-logo">🏭</div><h1>Memeriksa sesi…</h1><p class="login-sub">Mohon tunggu sebentar</p></div>
@@ -770,13 +818,19 @@ $login('btnPortalLogout').addEventListener('click', async ()=>{
   }
   resize();
 
-  const VARIANTS = [
-    { base:'#fbf4ea', fin:'rgba(255,238,222,.72)', patches:['#f2552c','#f2552c','#f68a3c'], head:'#e8381c' },   // kohaku
-    { base:'#f58a2c', fin:'rgba(255,198,134,.72)', patches:['#fff3e2','#e23a1c','#fff3e2'], head:null },       // oranye
-    { base:'#fbf4ea', fin:'rgba(250,238,224,.72)', patches:['#f2552c','#222f48','#f2552c'], head:null },       // sanke
-    { base:'#f4be45', fin:'rgba(252,228,154,.72)', patches:['#fbe3a0','#f0952c','#fbe3a0'], head:null },       // emas
-    { base:'#26324a', fin:'rgba(130,145,172,.7)', patches:['#f2552c','#fbf4ea','#f2552c'], head:null },      // showa
-    { base:'#e9eef2', fin:'rgba(242,247,250,.78)', patches:['#ffffff','#f6a34a','#ffffff'], head:null }        // platinum
+  const SPECIES = [
+    { name:'Koi Kohaku', base:'#fbf4ea', fin:'rgba(255,238,222,.78)', patches:['#f2552c','#f2552c','#f68a3c'], head:'#e8381c', profile:[.60,.86,.98,1,.96,.86,.72,.58,.46,.36,.28,.22], tailScale:1.0, width:1.0, speed:1.0 },
+    { name:'Koi Sanke', base:'#fbf4ea', fin:'rgba(250,238,224,.78)', patches:['#f2552c','#222f48','#f2552c'], profile:[.60,.86,.98,1,.96,.86,.72,.58,.46,.36,.28,.22], tailScale:1.0, width:1.0, speed:.98 },
+    { name:'Koi Showa', base:'#26324a', fin:'rgba(130,145,172,.78)', patches:['#f2552c','#fbf4ea','#f2552c'], profile:[.60,.86,.98,1,.96,.86,.72,.58,.46,.36,.28,.22], tailScale:1.0, width:1.0, speed:.95 },
+    { name:'Koi Platinum', base:'#e9eef2', fin:'rgba(242,247,250,.82)', patches:['#ffffff','#f6a34a','#ffffff'], profile:[.60,.86,.98,1,.96,.86,.72,.58,.46,.36,.28,.22], tailScale:1.0, width:1.02, speed:.98 },
+    { name:'Mas Koki', base:'#f58a2c', fin:'rgba(255,198,134,.82)', patches:['#fff3e2','#e23a1c','#fff3e2'], profile:[.72,.96,1.08,1.14,1.08,.94,.78,.62,.48,.36,.27,.20], tailScale:1.55, width:1.2, speed:.82 },
+    { name:'Guppy', base:'#2f8bd7', fin:'rgba(255,118,190,.82)', patches:['#ff74b7','#ffd45c','#eaf7ff'], profile:[.38,.57,.73,.78,.70,.58,.46,.36,.29,.23,.18,.13], tailScale:1.8, width:.72, speed:1.25 },
+    { name:'Cupang', base:'#3152a4', fin:'rgba(235,80,160,.86)', patches:['#3ad4d0','#ec5ca7','#f7cb55'], profile:[.42,.62,.78,.82,.75,.62,.50,.39,.30,.23,.17,.12], tailScale:1.85, width:.78, speed:.92 },
+    { name:'Manfish', base:'#e9e6d8', fin:'rgba(245,240,220,.82)', patches:['#222f48','#222f48','#f6a34a'], profile:[.38,.72,1.0,1.18,1.22,1.02,.76,.52,.35,.23,.15,.10], tailScale:1.05, width:1.18, speed:.78 },
+    { name:'Discus', base:'#dd754b', fin:'rgba(255,205,150,.82)', patches:['#f4d25c','#f5eee0','#b34237'], profile:[.82,1.04,1.18,1.22,1.16,.98,.76,.55,.39,.27,.19,.13], tailScale:.82, width:1.4, speed:.72 },
+    { name:'Neon Tetra', base:'#7c9bb5', fin:'rgba(220,240,255,.72)', patches:['#20d7e8','#f04a57','#234e9b'], profile:[.32,.48,.62,.66,.60,.50,.40,.31,.24,.18,.14,.10], tailScale:1.0, width:.58, speed:1.45 },
+    { name:'Molly', base:'#171d29', fin:'rgba(80,95,115,.78)', patches:['#f3f4f6','#6c8297','#f3f4f6'], profile:[.48,.72,.88,.92,.85,.72,.58,.46,.35,.26,.19,.13], tailScale:1.15, width:.9, speed:1.0 },
+    { name:'Platy', base:'#efa52e', fin:'rgba(255,218,135,.82)', patches:['#ef543d','#fff1d1','#ef543d'], profile:[.52,.78,.94,.98,.90,.75,.58,.44,.32,.23,.16,.11], tailScale:1.1, width:.94, speed:1.05 }
   ];
   const PROFILE = [.60,.86,.98,1,.96,.86,.72,.58,.46,.36,.28,.22];
   const N = PROFILE.length;
@@ -793,11 +847,12 @@ $login('btnPortalLogout').addEventListener('click', async ()=>{
     const small = W < 700;
     const baby = Math.random() < .22;
     const s = (small ? .7 : 1) * (baby ? rnd(.55,.7) : rnd(.85,1.25));
+    const species = pick(SPECIES);
     const f = {
-      id: ++fid, s, L: 9*s, maxW: 12.5*s,
+      id: ++fid, s, L: 9*s*(species.length||1), maxW: 12.5*s*(species.width||1),
       x: rnd(0,W), y: rnd(0,H), ang: rnd(0,TAU), speed: 0,
-      base: rnd(42,66) * (small ? .8 : 1), wave: rnd(0,6), startle: 0, sx: 0, sy: 0,
-      v: VARIANTS[i % VARIANTS.length], seg: [], patches: [], geo: null
+      base: rnd(42,66) * (small ? .8 : 1) * (species.speed||1), wave: rnd(0,6), startle: 0, sx: 0, sy: 0,
+      v: species, species, profile: species.profile || PROFILE, seg: [], patches: [], geo: null
     };
     for(let k=0;k<N;k++) f.seg.push({ x: f.x - Math.cos(f.ang)*f.L*k, y: f.y - Math.sin(f.ang)*f.L*k });
     const cnt = 3 + Math.floor(rnd(0,3));
@@ -996,11 +1051,11 @@ $login('btnPortalLogout').addEventListener('click', async ()=>{
     }
     const Lp = [], Rp = [];
     for(let k=0;k<N;k++){
-      const w = PROFILE[k]*f.maxW;
+      const w = f.profile[k]*f.maxW;
       Lp.push({ x:P[k].x + P[k].nx*w, y:P[k].y + P[k].ny*w });
       Rp.push({ x:P[k].x - P[k].nx*w, y:P[k].y - P[k].ny*w });
     }
-    const a0 = P[0].a, w0 = PROFILE[0]*f.maxW;
+    const a0 = P[0].a, w0 = f.profile[0]*f.maxW;
     const tip = { x:P[0].x + Math.cos(a0)*w0*1.05, y:P[0].y + Math.sin(a0)*w0*1.05 };
     const e = P[N-1], tailEnd = { x:e.x - Math.cos(e.a)*2*s, y:e.y - Math.sin(e.a)*2*s };
     const outline = [tip, ...Lp, tailEnd, ...Rp.slice().reverse()];
@@ -1022,7 +1077,7 @@ $login('btnPortalLogout').addEventListener('click', async ()=>{
   function drawFish(f){
     const s = f.s, { P, outline } = f.geo, v = f.v;
     // --- sirip ekor
-    const e = P[N-1], ta = e.a + Math.PI, Lt = 36*s;
+    const e = P[N-1], ta = e.a + Math.PI, Lt = 36*s*(f.species.tailScale||1);
     const sw = Math.sin(f.wave - N*.55 - .7) * Lt*.38;
     const dx = Math.cos(ta), dy = Math.sin(ta), nx = e.nx, ny = e.ny;
     const at = (d,l)=>({ x:e.x + dx*d + nx*l, y:e.y + dy*d + ny*l });
@@ -1037,7 +1092,7 @@ $login('btnPortalLogout').addEventListener('click', async ()=>{
     ctx.fillStyle = v.fin; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = .8; ctx.stroke();
     // --- sirip dada
     for(const sg of [1,-1]){
-      const p = P[2], bw = PROFILE[2]*f.maxW*.92;
+      const p = P[2], bw = f.profile[2]*f.maxW*.92;
       const bx = p.x + p.nx*sg*bw, by = p.y + p.ny*sg*bw;
       const fa = p.a + Math.PI - sg*(.7 + Math.sin(f.wave*.5 + sg)*.28), rx = 11*s;
       ctx.beginPath();
@@ -1050,8 +1105,8 @@ $login('btnPortalLogout').addEventListener('click', async ()=>{
     for(const pt of f.patches){                                   // bercak warna
       const i = Math.min(N-2, Math.floor(pt.u)), fr = pt.u - i;
       const A = P[i], B = P[i+1];
-      const cx = A.x + (B.x-A.x)*fr + A.nx*pt.off*PROFILE[i]*f.maxW;
-      const cy = A.y + (B.y-A.y)*fr + A.ny*pt.off*PROFILE[i]*f.maxW;
+      const cx = A.x + (B.x-A.x)*fr + A.nx*pt.off*f.profile[i]*f.maxW;
+      const cy = A.y + (B.y-A.y)*fr + A.ny*pt.off*f.profile[i]*f.maxW;
       ctx.beginPath(); ctx.ellipse(cx, cy, pt.rx, pt.ry, A.a, 0, TAU); ctx.fillStyle = pt.col; ctx.fill();
     }
     ctx.beginPath(); ctx.moveTo(P[1].x, P[1].y);                  // kilau di punggung
@@ -1063,7 +1118,7 @@ $login('btnPortalLogout').addEventListener('click', async ()=>{
     // --- mata
     const h = { x:(P[0].x+P[1].x)/2, y:(P[0].y+P[1].y)/2, nx:P[0].nx, ny:P[0].ny };
     for(const sg of [1,-1]){
-      ctx.beginPath(); ctx.arc(h.x + h.nx*sg*PROFILE[0]*f.maxW*.78, h.y + h.ny*sg*PROFILE[0]*f.maxW*.78, 2*s, 0, TAU);
+      ctx.beginPath(); ctx.arc(h.x + h.nx*sg*f.profile[0]*f.maxW*.78, h.y + h.ny*sg*f.profile[0]*f.maxW*.78, 2*s, 0, TAU);
       ctx.fillStyle = '#18263a'; ctx.fill();
     }
   }
@@ -1105,7 +1160,7 @@ $login('btnPortalLogout').addEventListener('click', async ()=>{
   }
 
   /* ---------- interaksi ---------- */
-  const isUI = t => !!(t && t.closest && t.closest('button,a,input,select,textarea,label,summary,.sb-btn,.btn,.login-card,.lightbox'));
+  const isUI = t => !!(t && t.closest && t.closest('button,a,input,select,textarea,label,summary,.sb-btn,.btn,.login-card,.lightbox,.fishing-game'));
   window.addEventListener('pointermove', e=>{
     if(e.pointerType === 'touch') return;
     mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true;
@@ -1150,6 +1205,124 @@ $login('btnPortalLogout').addEventListener('click', async ()=>{
     try{ localStorage.setItem('koi', nowOff ? 'off' : 'on'); }catch(e){}
     if(!nowOff) start();
   });
+})();
+</script>
+
+<!-- DASHBOARD MINI GAME: KAPAL MEMANCING -->
+<section id="fishingGame" class="fishing-game hidden" aria-hidden="true" aria-label="Dashboard mini game kapal memancing">
+  <div class="fishing-game-shell">
+    <header class="fishing-game-top">
+      <div class="fishing-game-title"><div class="fishing-game-mark">🚤</div><div><small>MINI GAME · OPEN WATER</small><h1>Ekspedisi Memancing</h1></div></div>
+      <button type="button" class="fishing-back" id="fishingClose">← Kembali ke Dashboard</button>
+    </header>
+    <div class="fishing-layout">
+      <main class="fishing-play">
+        <div class="fishing-canvas-wrap">
+          <canvas id="fishingCanvas" tabindex="0" aria-label="Area permainan. Gerakkan kapal dengan tombol panah atau WASD."></canvas>
+          <div class="fishing-game-hud"><span class="fishing-hud-pill" id="fishingPosition">POSISI KAPAL · TENGAH</span><span class="fishing-hud-pill">🌊 LAUT TENANG</span></div>
+        </div>
+        <div class="fishing-game-status" id="fishingStatus" aria-live="polite">🚤 Kapal siap berlayar. Gunakan tombol panah atau WASD untuk mencari spot ikan.</div>
+        <div class="fishing-game-actions">
+          <button type="button" class="fishing-game-action" id="fishingAction">🎣 Lempar Pancing (Space)</button>
+          <button type="button" class="fishing-game-action secondary" id="fishingReset">↺ Kembali ke Spot Awal</button>
+        </div>
+      </main>
+      <aside class="fishing-sidebar">
+        <section class="fishing-side-card">
+          <h3>🕹️ Kontrol Kapal</h3>
+          <div class="fishing-key-grid" aria-hidden="true"><span class="fishing-key blank"> </span><span class="fishing-key">W ▲</span><span class="fishing-key blank"> </span><span class="fishing-key">A ◀</span><span class="fishing-key">S ▼</span><span class="fishing-key">D ▶</span></div>
+          <div class="fishing-key-note">Gunakan W A S D atau tombol panah untuk menggerakkan kapal. Tekan SPACE untuk melempar pancing dan menarik ikan saat menyambar.</div>
+          <div class="fishing-mobile-pad" aria-label="Kontrol arah layar sentuh"><span class="fishing-key blank"> </span><button class="fishing-move" data-move="up" aria-label="Maju">▲</button><span class="fishing-key blank"> </span><button class="fishing-move" data-move="left" aria-label="Kiri">◀</button><button class="fishing-move" data-move="down" aria-label="Mundur">▼</button><button class="fishing-move" data-move="right" aria-label="Kanan">▶</button></div>
+        </section>
+        <section class="fishing-side-card">
+          <h3>🏆 Statistik Memancing</h3>
+          <div class="fishing-stats"><div class="fishing-stat"><small>Total Tangkapan</small><strong id="fishingTotal">0</strong></div><div class="fishing-stat"><small>Rekor Terbesar</small><strong id="fishingRecord">—</strong></div></div>
+        </section>
+        <section class="fishing-side-card">
+          <h3>🐟 Koleksi Tangkapan</h3>
+          <div class="fishing-catches" id="fishingCatchList"><div class="fishing-catch"><span>Belum ada tangkapan</span><small>0 cm</small></div></div>
+          <p class="fishing-side-foot">Ada berbagai jenis ikan dengan ukuran dan tingkat kelangkaan berbeda. Hasil tangkapan tersimpan di browser perangkat ini.</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ============ MINI GAME KAPAL MEMANCING: KEYBOARD + TOUCH ============ */
+(function(){
+  const game=document.getElementById('fishingGame');
+  const openBtn=document.getElementById('btnFishing');
+  const canvas=document.getElementById('fishingCanvas');
+  if(!game||!openBtn||!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const $=id=>document.getElementById(id);
+  const status=$('fishingStatus'),action=$('fishingAction'),totalEl=$('fishingTotal'),recordEl=$('fishingRecord'),list=$('fishingCatchList'),positionEl=$('fishingPosition');
+  const storageKey='paperQcBoatFishingV2';
+  const species=[
+    {name:'Koi',emoji:'🐟',color:'#f08a45',light:'#ffe2a9',min:18,max:48,weight:14,rarity:'Umum'},
+    {name:'Mas Koki',emoji:'🐠',color:'#f5a33d',light:'#ffe8a7',min:8,max:22,weight:16,rarity:'Umum'},
+    {name:'Guppy',emoji:'🐟',color:'#54d6c6',light:'#d3fff1',min:2,max:6,weight:15,rarity:'Umum'},
+    {name:'Cupang',emoji:'🐠',color:'#bd83eb',light:'#f1d7ff',min:4,max:9,weight:12,rarity:'Umum'},
+    {name:'Neon Tetra',emoji:'🐟',color:'#5bd6f4',light:'#c5f5ff',min:3,max:7,weight:14,rarity:'Umum'},
+    {name:'Manfish',emoji:'🐠',color:'#e3c58a',light:'#fff1cb',min:9,max:20,weight:8,rarity:'Langka'},
+    {name:'Discus',emoji:'🐠',color:'#e16c65',light:'#ffc4a8',min:10,max:21,weight:6,rarity:'Langka'},
+    {name:'Lele',emoji:'🐟',color:'#8296a8',light:'#d1dfeb',min:15,max:45,weight:5,rarity:'Langka'},
+    {name:'Nila',emoji:'🐟',color:'#89b8a0',light:'#d5eedf',min:16,max:38,weight:4,rarity:'Langka'},
+    {name:'Arwana',emoji:'🐉',color:'#e4b14f',light:'#fff0a8',min:35,max:85,weight:1,rarity:'Sangat Langka'}
+  ];
+  let catches=[];try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');catches=Array.isArray(saved.catches)?saved.catches:[];}catch(e){catches=[];}
+  let opened=false,needsInit=true,raf=0,lastFrame=0,viewW=900,viewH=520,dpr=1;
+  const keys=new Set(),touchDirs=new Set();
+  const boat={x:450,y:285,heading:-Math.PI/2,speed:240};
+  let fishes=[],ripples=[],state='idle',bobber=null,targetFish=null,waitElapsed=0,biteLeft=0,bobberPhase=0,lastStatus='';
+  const rand=(a,b)=>a+Math.random()*(b-a);
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function resize(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;dpr=Math.min(window.devicePixelRatio||1,2);viewW=r.width;viewH=r.height;canvas.width=Math.round(viewW*dpr);canvas.height=Math.round(viewH*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);boat.x=clamp(boat.x,48,viewW-48);boat.y=clamp(boat.y,viewH*.28,viewH-55);}
+  function makeFish(){const t=weightedFish();return {type:t,x:rand(40,viewW-40),y:rand(viewH*.25,viewH*.88),vx:rand(-30,30)||18,vy:rand(-12,12),scale:rand(.55,1.05),phase:rand(0,6.28),target:null};}
+  function seedFish(){fishes=Array.from({length:13},makeFish);}
+  function save(){try{localStorage.setItem(storageKey,JSON.stringify({catches:catches.slice(0,60)}));}catch(e){}}
+  function renderStats(){totalEl.textContent=String(catches.length);const best=catches.reduce((a,b)=>!a||b.size>a.size?b:a,null);recordEl.textContent=best?`${best.size} cm`:'—';if(!catches.length){list.innerHTML='<div class="fishing-catch"><span>Belum ada tangkapan</span><small>0 cm</small></div>';return;}list.innerHTML=catches.slice(0,10).map(c=>`<div class="fishing-catch"><span>${c.emoji} ${c.name} <small>· ${c.rarity}</small></span><small>${c.size} cm</small></div>`).join('');}
+  function setStatus(t){if(t!==lastStatus){status.textContent=t;lastStatus=t;}}
+  function positionName(){const x=boat.x/viewW,y=boat.y/viewH;const h=x<.33?'BARAT':x>.67?'TIMUR':'TENGAH';const v=y<.48?'UTARA':y>.72?'SELATAN':'';positionEl.textContent=`POSISI KAPAL · ${v? v+' - ':''}${h}`;}
+  function resetBoat(){boat.x=viewW*.5;boat.y=viewH*.57;boat.heading=-Math.PI/2;keys.clear();touchDirs.clear();if(state==='waiting'||state==='bite'){state='idle';bobber=null;targetFish=null;}action.disabled=false;action.textContent='🎣 Lempar Pancing (Space)';setStatus('🚤 Kapal kembali ke spot awal. Bergeraklah untuk mencari ikan.');positionName();}
+  function showGame(){game.classList.remove('hidden');game.setAttribute('aria-hidden','false');opened=true;resize();if(needsInit){boat.x=viewW*.5;boat.y=viewH*.57;boat.heading=-Math.PI/2;seedFish();needsInit=false;}else if(!fishes.length)seedFish();renderStats();positionName();canvas.focus({preventScroll:true});lastFrame=0;if(!raf)raf=requestAnimationFrame(loop);setStatus('🚤 Kapal siap berlayar. Gunakan tombol panah atau WASD untuk mencari spot ikan.');}
+  function hideGame(){opened=false;game.classList.add('hidden');game.setAttribute('aria-hidden','true');keys.clear();touchDirs.clear();if(state==='waiting'||state==='bite'){state='idle';bobber=null;targetFish=null;}action.disabled=false;action.textContent='🎣 Lempar Pancing (Space)';if(raf)cancelAnimationFrame(raf);raf=0;}
+  function weightedFish(){let n=Math.random()*species.reduce((s,x)=>s+x.weight,0);for(const f of species){n-=f.weight;if(n<=0)return f;}return species[0];}
+  function castLine(){if(state==='waiting'||state==='bite')return;state='waiting';waitElapsed=0;biteLeft=0;bobber={x:clamp(boat.x+Math.cos(boat.heading)*105,22,viewW-22),y:clamp(boat.y+Math.sin(boat.heading)*105,viewH*.22,viewH-25)};targetFish=fishes.reduce((best,f)=>!best||Math.hypot(f.x-bobber.x,f.y-bobber.y)<Math.hypot(best.x-bobber.x,best.y-bobber.y)?f:best,null);if(targetFish)targetFish.target=bobber;setStatus('🎣 Umpan sudah dilempar. Tunggu ikan mendekati pelampung…');action.textContent='⏳ Menunggu sambaran…';action.disabled=true;}
+  function catchFish(){if(state!=='bite')return;const hooked=targetFish;const f=hooked?hooked.type:weightedFish(),size=Math.round(rand(f.min,f.max)*10)/10;if(hooked){hooked.x=rand(40,viewW-40);hooked.y=rand(viewH*.25,viewH*.85);hooked.vx=rand(-30,30)||18;hooked.vy=rand(-12,12);}const c={name:f.name,emoji:f.emoji,size,rarity:f.rarity,at:new Date().toISOString()};catches.unshift(c);catches=catches.slice(0,60);save();renderStats();state='caught';bobber=null;targetFish=null;action.disabled=false;action.textContent='🎣 Lempar Lagi (Space)';setStatus(`🎉 Berhasil! ${f.name} tertangkap dengan ukuran ${size} cm.`);}
+  function missFish(){state='miss';bobber=null;targetFish=null;action.disabled=false;action.textContent='🎣 Coba Lempar Lagi (Space)';setStatus('🐟 Ikan terlepas! Coba pindah spot atau lempar kembali.');}
+  function actionKey(){if(!opened)return;if(state==='bite'){catchFish();return;}if(state==='waiting')return;if(state==='caught'||state==='miss'){state='idle';}castLine();}
+  action.addEventListener('click',actionKey);
+  $('fishingClose').addEventListener('click',hideGame);
+  $('fishingReset').addEventListener('click',resetBoat);
+  openBtn.addEventListener('click',showGame);
+  document.querySelectorAll('.fishing-move').forEach(b=>{const d=b.dataset.move;const on=e=>{e.preventDefault();touchDirs.add(d);};const off=e=>{e.preventDefault();touchDirs.delete(d);};b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,off));});
+  function isTyping(t){return t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable);}
+  document.addEventListener('keydown',e=>{if(!opened||isTyping(e.target))return;const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){keys.add(k);e.preventDefault();}else if(k===' '||k==='spacebar'){e.preventDefault();if(!e.repeat)actionKey();}else if(k==='escape'){hideGame();}});
+  document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys.delete(k);});
+  window.addEventListener('blur',()=>{keys.clear();touchDirs.clear();});
+  function fishDraw(f,time){const dir=f.vx>=0?1:-1;ctx.save();ctx.translate(f.x+Math.sin(time*.001+f.phase)*2,f.y+Math.cos(time*.0013+f.phase)*2);ctx.scale(dir*f.scale,f.scale);ctx.globalAlpha=.72;ctx.fillStyle=f.type.color;ctx.beginPath();ctx.ellipse(0,0,14,7,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(-22,-7+Math.sin(time*.008+f.phase)*2);ctx.lineTo(-22,7+Math.sin(time*.008+f.phase)*2);ctx.closePath();ctx.fill();ctx.fillStyle=f.type.light;ctx.globalAlpha=.65;ctx.beginPath();ctx.ellipse(3,-2,6,2.2,-.2,0,Math.PI*2);ctx.fill();ctx.globalAlpha=.9;ctx.fillStyle='#062b43';ctx.beginPath();ctx.arc(9,-1.5,1.2,0,Math.PI*2);ctx.fill();ctx.restore();}
+  function drawBoat(time){ctx.save();ctx.translate(boat.x,boat.y);ctx.rotate(boat.heading+Math.PI/2);ctx.shadowColor='#001c2c99';ctx.shadowBlur=18;ctx.shadowOffsetY=8;ctx.fillStyle='#d6e5eb';ctx.beginPath();ctx.moveTo(0,-39);ctx.quadraticCurveTo(24,-16,20,16);ctx.quadraticCurveTo(17,37,0,41);ctx.quadraticCurveTo(-17,37,-20,16);ctx.quadraticCurveTo(-24,-16,0,-39);ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.fillStyle='#e46b45';ctx.beginPath();ctx.moveTo(0,-34);ctx.quadraticCurveTo(18,-12,14,15);ctx.lineTo(0,32);ctx.lineTo(-14,15);ctx.quadraticCurveTo(-18,-12,0,-34);ctx.fill();ctx.fillStyle='#f6e8c7';ctx.fillRect(-11,-8,22,20);ctx.fillStyle='#367b91';ctx.fillRect(-8,-4,16,8);ctx.fillStyle='#f1bd76';ctx.beginPath();ctx.arc(0,-14,5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff1cf';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(9,-17);ctx.lineTo(35,-38);ctx.stroke();ctx.restore();}
+  function drawScene(time){ctx.clearRect(0,0,viewW,viewH);const g=ctx.createLinearGradient(0,0,0,viewH);g.addColorStop(0,'#56bfd0');g.addColorStop(.18,'#1689ad');g.addColorStop(.5,'#08749b');g.addColorStop(1,'#064263');ctx.fillStyle=g;ctx.fillRect(0,0,viewW,viewH);ctx.fillStyle='#ffe9ac';ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(viewW*.82,viewH*.14,Math.min(viewW,viewH)*.055,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+    // Horizon and distant islands
+    ctx.fillStyle='#175f67';ctx.beginPath();ctx.moveTo(0,viewH*.2);ctx.quadraticCurveTo(viewW*.11,viewH*.08,viewW*.22,viewH*.19);ctx.quadraticCurveTo(viewW*.35,viewH*.12,viewW*.47,viewH*.2);ctx.lineTo(viewW*.47,viewH*.25);ctx.lineTo(0,viewH*.25);ctx.fill();ctx.beginPath();ctx.moveTo(viewW*.68,viewH*.2);ctx.quadraticCurveTo(viewW*.81,viewH*.09,viewW,viewH*.18);ctx.lineTo(viewW,viewH*.26);ctx.lineTo(viewW*.68,viewH*.26);ctx.fill();
+    for(let i=0;i<22;i++){const y=viewH*(.23+i*.035),phase=time*.00035+i*.7;ctx.strokeStyle=i%3===0?'#c5f8f5a0':'#c5f8f54a';ctx.lineWidth=i%3===0?1.5:1;ctx.beginPath();for(let x=0;x<=viewW;x+=12){const yy=y+Math.sin(x*.018+phase)*3+Math.sin(x*.007-phase)*2;if(x===0)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);}ctx.stroke();}
+    fishes.forEach(f=>fishDraw(f,time));
+    ripples=ripples.filter(r=>time-r.t<900);for(const r of ripples){const q=(time-r.t)/900;ctx.strokeStyle=`rgba(226,255,255,${1-q})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(r.x,r.y,8+q*35,4+q*14,0,0,Math.PI*2);ctx.stroke();}
+    if(bobber){ctx.strokeStyle='#f5f4df';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(boat.x+Math.cos(boat.heading)*22,boat.y+Math.sin(boat.heading)*22-8);ctx.quadraticCurveTo((boat.x+bobber.x)/2,(boat.y+bobber.y)/2-16,bobber.x,bobber.y);ctx.stroke();const pulse=state==='bite'?4+Math.sin(time*.025)*3:Math.sin(time*.006)*2;ctx.fillStyle='#f24e48';ctx.beginPath();ctx.arc(bobber.x,bobber.y-5+pulse,5,Math.PI,0);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(bobber.x,bobber.y-5+pulse,5,0,Math.PI);ctx.fill();ctx.strokeStyle='#fff';ctx.stroke();}
+    drawBoat(time);
+    if(state==='bite'){ctx.fillStyle='#fff3c4';ctx.font='900 16px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText('IKAN MENYAMBAR!  SPACE',boat.x,Math.max(28,boat.y-62));}
+  }
+  function update(dt,time){let dx=0,dy=0;if(state!=='waiting'&&state!=='bite'){if(keys.has('arrowup')||keys.has('w')||touchDirs.has('up'))dy--;if(keys.has('arrowdown')||keys.has('s')||touchDirs.has('down'))dy++;if(keys.has('arrowleft')||keys.has('a')||touchDirs.has('left'))dx--;if(keys.has('arrowright')||keys.has('d')||touchDirs.has('right'))dx++;}if(dx||dy){const n=Math.hypot(dx,dy);dx/=n;dy/=n;boat.x=clamp(boat.x+dx*boat.speed*dt,34,viewW-34);boat.y=clamp(boat.y+dy*boat.speed*dt,viewH*.27,viewH-48);boat.heading=Math.atan2(dy,dx);positionName();}
+    for(const f of fishes){if(state==='waiting'&&f===targetFish&&bobber){const a=Math.atan2(bobber.y-f.y,bobber.x-f.x);f.vx=Math.cos(a)*62;f.vy=Math.sin(a)*62;}else if(Math.random()<.006){f.vy=rand(-14,14);f.vx=(f.vx>=0?1:-1)*rand(18,36);}f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.x<25||f.x>viewW-25)f.vx*=-1;if(f.y<viewH*.25||f.y>viewH*.9)f.vy*=-1;}
+    if(state==='waiting'&&bobber){waitElapsed+=dt*1000;const distance=targetFish?Math.hypot(targetFish.x-bobber.x,targetFish.y-bobber.y):999;if(distance<25&&waitElapsed>1200){state='bite';biteLeft=1.65;action.disabled=false;action.textContent='⚡ TARIK SEKARANG! (Space)';setStatus('🐟 IKAN MENYAMBAR! Tekan SPACE atau tombol TARIK SEKARANG!');ripples.push({x:bobber.x,y:bobber.y,t:time});}else if(waitElapsed>9000){missFish();}}
+    else if(state==='bite'){biteLeft-=dt;if(biteLeft<=0)missFish();}
+  }
+  function loop(time){if(!opened){raf=0;return;}if(!lastFrame)lastFrame=time;const dt=Math.min((time-lastFrame)/1000,.04);lastFrame=time;update(dt,time);drawScene(time);raf=requestAnimationFrame(loop);}
+  const resizeObserver=window.ResizeObserver?new ResizeObserver(()=>{if(opened){const oldW=viewW,oldH=viewH;resize();if(oldW&&oldH){boat.x=clamp(boat.x,34,viewW-34);boat.y=clamp(boat.y,viewH*.27,viewH-48);}if(!fishes.length)seedFish();}}):null;if(resizeObserver)resizeObserver.observe(canvas);
+  window.addEventListener('resize',()=>{if(opened)resize();});
+  renderStats();positionName();
 })();
 </script>
 </body>
